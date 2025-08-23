@@ -21,7 +21,7 @@ export const timelineData: TimelineEvent[] = [
     image: 'https://placehold.co/600x400.png',
     aiHint: 'soldiers crossing river',
     sound: 'https://storage.googleapis.com/project-os-prod/sounds/battle-sound.mp3',
-    videoUrl: '/Video/NgayMoMan.mp4'
+    videoUrl: '/home/user/studio/src/public/Video/NgayMoMan.mp4'
   },
   {
     year: 'Tháng 7/1972',

@@ -79,7 +79,10 @@ export function TimelineItem({ event }: TimelineItemProps) {
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-3xl bg-background/90 backdrop-blur-sm p-4">
-                      <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
+                    <DialogHeader>
+                        <DialogTitle className="font-headline text-3xl text-primary sr-only">{event.title}</DialogTitle>
+                    </DialogHeader>
+                    <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
                   </DialogContent>
                 </Dialog>
               )}
