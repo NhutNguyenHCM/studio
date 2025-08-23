@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 38 67% 90%; /* #F2E8D5 */
-    --foreground: 20 15% 15%; /* Dark Brown-Black for text */
-    --card: 38 67% 92%; /* #F5EDDE */
-    --card-foreground: 20 15% 15%;
-    --popover: 38 67% 92%;
-    --popover-foreground: 20 15% 15%;
-    --primary: 3 72% 38%; /* #A8201A */
-    --primary-foreground: 38 67% 95%; /* #F9F3E9 */
-    --secondary: 38 20% 85%; /* #E3D9C7 */
-    --secondary-foreground: 3 72% 38%;
-    --muted: 38 20% 85%;
-    --muted-foreground: 38 10% 45%; /* #857E70 */
-    --accent: 38 78% 58%; /* #E5A845 */
-    --accent-foreground: 20 15% 15%;
+    --background: 35 53% 95%; /* Parchment White */
+    --foreground: 35 15% 20%; /* Dark Sepia Brown */
+    --card: 35 53% 97%; /* Lighter Parchment */
+    --card-foreground: 35 15% 20%;
+    --popover: 35 53% 97%;
+    --popover-foreground: 35 15% 20%;
+    --primary: 0 50% 35%; /* Deep Crimson */
+    --primary-foreground: 35 53% 95%;
+    --secondary: 35 20% 88%; /* Muted Beige */
+    --secondary-foreground: 0 50% 35%;
+    --muted: 35 20% 88%;
+    --muted-foreground: 35 10% 45%; /* Muted Brown */
+    --accent: 45 30% 50%; /* Muted Olive/Khaki Green */
+    --accent-foreground: 35 53% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 38 20% 80%; /* #D8CBBA */
-    --input: 38 20% 80%;
-    --ring: 3 72% 38%;
+    --border: 35 20% 80%; /* Sepia Border */
+    --input: 35 20% 80%;
+    --ring: 0 50% 35%;
     --radius: 0.5rem;
   }
  
@@ -33,19 +33,19 @@
     --card-foreground: 0 0% 98%;
     --popover: 20 14% 4%;
     --popover-foreground: 0 0% 98%;
-    --primary: 3 72% 42%;
+    --primary: 0 50% 40%;
     --primary-foreground: 0 0% 98%;
     --secondary: 0 0% 14.9%;
     --secondary-foreground: 0 0% 98%;
     --muted: 0 0% 14.9%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 38 78% 58%;
-    --accent-foreground: 20 15% 15%;
+    --accent: 45 30% 55%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 14.9%;
     --input: 0 0% 14.9%;
-    --ring: 3 72% 42%;
+    --ring: 0 50% 40%;
   }
 }
 

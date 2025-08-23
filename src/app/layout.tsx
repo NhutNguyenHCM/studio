@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Việt Sử Hùng Ca',
-  description: 'Landing page kỷ niệm Ngày Quốc Khánh Việt Nam (2/9), trưng bày những ký ức hào hùng của dân tộc.',
+  title: 'Thành Cổ Quảng Trị - Việt Sử Hùng Ca',
+  description: 'Trang web tưởng niệm 81 ngày đêm chiến đấu tại Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972.',
 };
 
 export default function RootLayout({

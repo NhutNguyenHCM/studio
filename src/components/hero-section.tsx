@@ -36,11 +36,11 @@ export function HeroSection() {
       >
         <Image
           src="https://placehold.co/1920x1080.png"
-          alt="Bối cảnh lịch sử Việt Nam"
-          data-ai-hint="vietnam landscape"
+          alt="Bối cảnh Thành cổ Quảng Trị"
+          data-ai-hint="Quang Tri citadel ruins"
           fill
           priority
-          className="object-cover opacity-20"
+          className="object-cover opacity-15"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
       </div>
@@ -49,10 +49,10 @@ export function HeroSection() {
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
         <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
-          Việt Sử <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Hùng Ca</span>
+          Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
         </h1>
         <p className="mt-4 max-w-2xl font-body text-lg text-foreground/80 md:text-xl">
-          Hành trình ngược dòng thời gian, khám phá những trang sử vàng son của dân tộc Việt Nam.
+          Bản anh hùng ca về 81 ngày đêm chiến đấu bảo vệ Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972.
         </p>
       </div>
       <DynamicQuote />
@@ -61,7 +61,7 @@ export function HeroSection() {
 }
 
 function DynamicQuote() {
-    const quote = "Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của ta.";
+    const quote = "Đò lên Thạch Hãn ơi... chèo nhẹ. Đáy sông còn đó bạn tôi nằm. Có tuổi hai mươi thành sóng nước. Vỗ yên bờ, bãi mãi ngàn năm.";
     const [displayedQuote, setDisplayedQuote] = useState('');
     const [isAnimating, setIsAnimating] = useState(true);
 
@@ -106,12 +106,12 @@ function DynamicQuote() {
                 }
             }}
         >
-            <p className="font-headline text-xl italic text-foreground/90 md:text-2xl min-h-[60px]">
+            <p className="font-headline text-xl italic text-foreground/90 md:text-2xl min-h-[90px]">
                 &ldquo;{displayedQuote}
                 {isAnimating && <span className="animate-pulse ml-1">|</span>}
                 &rdquo;
             </p>
-            <footer className="mt-2 text-sm text-foreground/70">- Hồ Chí Minh -</footer>
+            <footer className="mt-2 text-sm text-foreground/70">- Lê Bá Dương -</footer>
         </blockquote>
     );
 }

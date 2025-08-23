@@ -17,7 +17,7 @@ export function Footer() {
                 </div>
                 <p className="font-headline text-lg font-semibold">Việt Sử Hùng Ca</p>
                 <p className="text-sm">
-                    Một sản phẩm kỹ niệm ngày Quốc Khánh Việt Nam 2/9.
+                    Tưởng nhớ và tri ân các anh hùng liệt sĩ đã hy sinh vì Tổ quốc.
                 </p>
                 <p className="mt-4 text-xs text-muted-foreground">
                     &copy; {year || new Date().getFullYear()} - All Rights Reserved.
