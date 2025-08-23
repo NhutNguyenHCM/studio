@@ -55,10 +55,10 @@
   }
   body {
     @apply text-foreground;
-    --newspaper-bg-url: url('https://www.transparenttextures.com/patterns/old-newspaper.png');
-    background-color: hsl(var(--background));
-    background-image: 
-      linear-gradient(to bottom, hsl(var(--background) / 0.9), hsl(var(--background) / 0.95) 40%, hsl(var(--background))),
-      var(--newspaper-bg-url);
+    background-image: linear-gradient(to bottom, hsl(var(--background) / 0.9), hsl(var(--background) / 0.95) 40%, hsl(var(--background))), url('https://storage.googleapis.com/project-os-prod/images/c2f822a1-1c5c-4034-8c8c-1e289e472675');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
   }
 }
