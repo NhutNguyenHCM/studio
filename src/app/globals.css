@@ -55,8 +55,11 @@
   }
   body {
     @apply text-foreground;
+    --newspaper-bg-url: url('https://www.toptal.com/designers/subtlepatterns/uploads/old_news_from_out_of_town.png');
     background-color: hsl(var(--background));
-    background-image: radial-gradient(circle at top left, hsl(35 25% 85%), transparent),
-                      radial-gradient(circle at bottom right, hsl(35 25% 80%), transparent);
+    background-image: 
+      linear-gradient(to bottom, hsl(var(--background) / 0.8), hsl(var(--background) / 0.95) 30%, hsl(var(--background))),
+      var(--newspaper-bg-url);
+    background-blend-mode: multiply;
   }
 }
