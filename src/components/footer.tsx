@@ -3,7 +3,7 @@ import { StarIcon } from '@/components/icons/star';
 import { useEffect, useState } from 'react';
 
 export function Footer() {
-    const [year, setYear] = useState(new Date().getFullYear());
+    const [year, setYear] = useState<number | null>(null);
 
     useEffect(() => {
         setYear(new Date().getFullYear());
@@ -20,7 +20,7 @@ export function Footer() {
                     Một sản phẩm kỹ niệm ngày Quốc Khánh Việt Nam 2/9.
                 </p>
                 <p className="mt-4 text-xs text-muted-foreground">
-                    &copy; {year} - All Rights Reserved.
+                    &copy; {year || new Date().getFullYear()} - All Rights Reserved.
                 </p>
             </div>
         </footer>
