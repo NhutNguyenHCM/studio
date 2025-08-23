@@ -35,7 +35,7 @@ export function HeroSection() {
         }}
       >
         <Image
-          src="https://placehold.co/1920x1080.png"
+          src="https://storage.googleapis.com/project-os-prod/images/456951a1-f33a-4422-b5b6-735999815b94"
           alt="Bối cảnh Thành cổ Quảng Trị"
           data-ai-hint="Quang Tri citadel ruins"
           fill
@@ -49,10 +49,10 @@ export function HeroSection() {
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
         <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
-          Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
+          Thành Cổ Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
         </h1>
         <p className="mt-4 max-w-2xl font-body text-lg text-foreground/80 md:text-xl">
-          Bản anh hùng ca về 81 ngày đêm chiến đấu bảo vệ Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972.
+          Bản anh hùng ca về 81 ngày đêm máu và hoa, nơi ý chí và lòng quả cảm đã hóa thành bất tử.
         </p>
       </div>
       <DynamicQuote />
