@@ -55,7 +55,7 @@
   }
   body {
     @apply text-foreground;
-    background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('/background.jpg');
+    background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('/Background.jpg');
     background-size: cover;
     background-position: center top;
     background-attachment: fixed;
