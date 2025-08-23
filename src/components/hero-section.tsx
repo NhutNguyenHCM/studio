@@ -20,10 +20,10 @@ export function HeroSection() {
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
         <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary drop-shadow-md md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
-          Thành Cổ Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
+          81 Ngày Đêm <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
         </h1>
         <p className="mt-4 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl">
-          Nơi đây, mùa hè không có hoa phượng, chỉ có lửa và máu. 81 ngày đêm, Thành cổ trở thành một lò thiêu khổng lồ, hứng chịu hàng vạn tấn bom đạn. Các chiến sĩ đã chiến đấu với một lời thề "Còn người, còn trận địa", lấy thân mình làm lá chắn thép. Máu của các anh đã hòa vào lòng đất mẹ, để dòng Thạch Hãn mãi xanh và đất nước được vẹn toàn.
+          Mùa hè đỏ lửa 1972, Thành cổ Quảng Trị trở thành tâm điểm của cuộc chiến, nơi mỗi mét đất là một sinh mạng, mỗi viên gạch thấm đẫm máu đào. Suốt 81 ngày đêm, các chiến sĩ đã giữ vững lời thề "Còn người, còn trận địa", viết nên bản tráng ca về lòng quả cảm và sự hy sinh tột cùng cho non sông thống nhất.
         </p>
       </div>
       <DynamicQuote />

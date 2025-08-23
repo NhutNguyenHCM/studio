@@ -15,12 +15,12 @@ export function Footer() {
                 <div className="flex items-center gap-2 mb-2">
                     <StarIcon className="h-6 w-6 text-accent" />
                 </div>
-                <p className="font-headline text-lg font-semibold">Việt Sử Hùng Ca</p>
+                <p className="font-headline text-lg font-semibold">Thành Cổ Quảng Trị</p>
                 <p className="text-sm">
-                    Tưởng nhớ và tri ân các anh hùng liệt sĩ đã hy sinh vì Tổ quốc.
+                    Xin một nén nhang cho những linh hồn đã hóa thành sóng nước Thạch Hãn, cho những người con đã ngã xuống vì màu cờ đỏ thắm.
                 </p>
                 <p className="mt-4 text-xs text-muted-foreground">
-                    &copy; {year || new Date().getFullYear()} - All Rights Reserved.
+                    &copy; {year || new Date().getFullYear()} - Việt Sử Hùng Ca.
                 </p>
             </div>
         </footer>

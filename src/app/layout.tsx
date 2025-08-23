@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Thành Cổ Quảng Trị - Việt Sử Hùng Ca',
-  description: 'Trang web tưởng niệm 81 ngày đêm chiến đấu tại Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972.',
+  title: 'Thành Cổ Quảng Trị - 81 Ngày Đêm Bất Tử',
+  description: 'Một trang web tưởng niệm 81 ngày đêm chiến đấu tại Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972. Một bản hùng ca về lòng dũng cảm và sự hy sinh.',
 };
 
 export default function RootLayout({
