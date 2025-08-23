@@ -1,8 +1,13 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
 import { StarIcon } from '@/components/icons/star';
 import Image from 'next/image';
+import { useOnScreen } from '@/hooks/use-on-screen';
+import { useRef } from 'react';
+import { cn } from '@/lib/utils';
+
 
 export function HeroSection() {
   const [offsetY, setOffsetY] = useState(0);
@@ -17,6 +22,9 @@ export function HeroSection() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+  const isH1Visible = useOnScreen(h1Ref, '-50px');
 
   return (
     <section className="relative flex h-[100svh] w-full flex-col items-center justify-center text-center">
@@ -40,8 +48,8 @@ export function HeroSection() {
         <div className="mb-4 flex items-center gap-2">
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
-        <h1 className="font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl">
-          Việt Sử Hùng Ca
+        <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
+          Việt Sử <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Hùng Ca</span>
         </h1>
         <p className="mt-4 max-w-2xl font-body text-lg text-foreground/80 md:text-xl">
           Hành trình ngược dòng thời gian, khám phá những trang sử vàng son của dân tộc Việt Nam.

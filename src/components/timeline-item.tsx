@@ -10,7 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { getSuggestedImage } from '@/app/actions';
-import { Loader2, Wand2, Landmark, Swords, ScrollText, Flag, Sailboat } from 'lucide-react';
+import { Loader2, Wand2, Landmark, Swords, ScrollText, Flag, Sailboat, Mountain, Shield, Users } from 'lucide-react';
 import type { SuggestTimelineImageOutput } from '@/ai/flows/suggest-timeline-image';
 import type { LucideProps } from 'lucide-react';
 import React from 'react';
@@ -21,6 +21,9 @@ const icons: { [key: string]: React.FC<LucideProps> } = {
   Swords,
   ScrollText,
   Flag,
+  Mountain,
+  Shield,
+  Users
 };
 
 
