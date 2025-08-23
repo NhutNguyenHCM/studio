@@ -1,0 +1,109 @@
+"use client";
+
+import { useEffect, useState } from 'react';
+import { StarIcon } from '@/components/icons/star';
+import Image from 'next/image';
+
+export function HeroSection() {
+  const [offsetY, setOffsetY] = useState(0);
+  const handleScroll = () => {
+    // Check if window is defined (runs only on client)
+    if (typeof window !== "undefined") {
+      setOffsetY(window.pageYOffset);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <section className="relative flex h-[100svh] w-full flex-col items-center justify-center text-center">
+      <div 
+        className="absolute inset-0 z-0 bg-background"
+        style={{ 
+          transform: `translateY(${offsetY * 0.5}px)` 
+        }}
+      >
+        <Image
+          src="https://placehold.co/1920x1080.png"
+          alt="Bối cảnh lịch sử Việt Nam"
+          data-ai-hint="vietnam landscape"
+          fill
+          priority
+          className="object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+      </div>
+      <div className="relative z-10 flex flex-col items-center p-4">
+        <div className="mb-4 flex items-center gap-2">
+            <StarIcon className="h-8 w-8 text-accent" />
+        </div>
+        <h1 className="font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl">
+          Việt Sử Hùng Ca
+        </h1>
+        <p className="mt-4 max-w-2xl font-body text-lg text-foreground/80 md:text-xl">
+          Hành trình ngược dòng thời gian, khám phá những trang sử vàng son của dân tộc Việt Nam.
+        </p>
+      </div>
+      <DynamicQuote />
+    </section>
+  );
+}
+
+function DynamicQuote() {
+    const quote = "Dân ta có một lòng nồng nàn yêu nước. Đó là một truyền thống quý báu của ta.";
+    const [displayedQuote, setDisplayedQuote] = useState('');
+    const [isAnimating, setIsAnimating] = useState(true);
+
+    useEffect(() => {
+        let index = 0;
+        let animationFrameId: number;
+        let startTime: number;
+
+        const animate = (timestamp: number) => {
+            if (startTime === undefined) {
+                startTime = timestamp;
+            }
+            const elapsed = timestamp - startTime;
+
+            if (elapsed > 50) {
+                startTime = timestamp;
+                if (index < quote.length) {
+                    setDisplayedQuote(quote.substring(0, index + 1));
+                    index++;
+                } else {
+                    setIsAnimating(false);
+                    return;
+                }
+            }
+            animationFrameId = requestAnimationFrame(animate);
+        };
+        
+        if (isAnimating) {
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        return () => cancelAnimationFrame(animationFrameId);
+    }, [isAnimating, quote]);
+
+    return (
+        <blockquote 
+            className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center"
+            onClick={() => {
+                if (!isAnimating) {
+                    setDisplayedQuote('');
+                    setIsAnimating(true);
+                }
+            }}
+        >
+            <p className="font-headline text-xl italic text-foreground/90 md:text-2xl min-h-[60px]">
+                &ldquo;{displayedQuote}
+                {isAnimating && <span className="animate-pulse ml-1">|</span>}
+                &rdquo;
+            </p>
+            <footer className="mt-2 text-sm text-foreground/70">- Hồ Chí Minh -</footer>
+        </blockquote>
+    );
+}
