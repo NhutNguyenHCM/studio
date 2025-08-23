@@ -30,11 +30,12 @@ export async function suggestTimelineImage(input: SuggestTimelineImageInput): Pr
   return suggestTimelineImageFlow(input);
 }
 
-const prompt = ai.definePrompt({
-  name: 'suggestTimelineImagePrompt',
-  input: {schema: SuggestTimelineImageInputSchema},
-  output: {schema: SuggestTimelineImageOutputSchema},
-  prompt: `You are an AI assistant that suggests relevant images for timeline events based on the event's description.\n\nGiven the following event description: {{{eventDescription}}}, suggest an image that would be appropriate for the timeline event. Explain the reasoning behind the suggestion.\n\nOutput the suggested image as a data URI, and the reasoning behind the suggestion.`, 
+const reasoningPrompt = ai.definePrompt({
+    name: 'suggestTimelineImageReasoningPrompt',
+    input: { schema: z.object({ eventDescription: z.string() }) },
+    output: { schema: z.object({ reason: z.string() }) },
+    prompt: `You are an AI assistant that suggests relevant images for timeline events.
+    Given the event description: {{{eventDescription}}}, briefly explain the reasoning for an image that would be appropriate.`,
 });
 
 const suggestTimelineImageFlow = ai.defineFlow(
@@ -43,8 +44,24 @@ const suggestTimelineImageFlow = ai.defineFlow(
     inputSchema: SuggestTimelineImageInputSchema,
     outputSchema: SuggestTimelineImageOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
+  async (input) => {
+    const { media } = await ai.generate({
+      model: 'googleai/gemini-2.0-flash-preview-image-generation',
+      prompt: `A historical, artistic depiction of: ${input.eventDescription}`,
+      config: {
+        responseModalities: ['TEXT', 'IMAGE'],
+      },
+    });
+
+    const reasoning = await reasoningPrompt(input);
+
+    if (!media?.url) {
+      throw new Error('Image generation failed.');
+    }
+
+    return {
+      suggestedImage: media.url,
+      reason: reasoning.output?.reason || "An AI-generated artistic depiction based on the event's description.",
+    };
   }
 );
