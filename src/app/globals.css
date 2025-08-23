@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 35 53% 95%; /* Parchment White */
-    --foreground: 35 15% 20%; /* Dark Sepia Brown */
-    --card: 35 53% 97%; /* Lighter Parchment */
-    --card-foreground: 35 15% 20%;
-    --popover: 35 53% 97%;
-    --popover-foreground: 35 15% 20%;
-    --primary: 0 50% 35%; /* Deep Crimson */
+    --background: 35 25% 90%; /* Parchment White */
+    --foreground: 35 15% 15%; /* Dark Sepia Brown */
+    --card: 35 35% 95%; /* Lighter Parchment */
+    --card-foreground: 35 15% 15%;
+    --popover: 35 35% 95%;
+    --popover-foreground: 35 15% 15%;
+    --primary: 0 60% 30%; /* Deeper Crimson */
     --primary-foreground: 35 53% 95%;
-    --secondary: 35 20% 88%; /* Muted Beige */
-    --secondary-foreground: 0 50% 35%;
-    --muted: 35 20% 88%;
-    --muted-foreground: 35 10% 45%; /* Muted Brown */
-    --accent: 45 30% 50%; /* Muted Olive/Khaki Green */
+    --secondary: 35 20% 85%; /* Muted Beige */
+    --secondary-foreground: 0 60% 30%;
+    --muted: 35 20% 85%;
+    --muted-foreground: 35 10% 40%; /* Muted Brown */
+    --accent: 45 35% 45%; /* Muted Olive/Khaki Green */
     --accent-foreground: 35 53% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 35 20% 80%; /* Sepia Border */
-    --input: 35 20% 80%;
-    --ring: 0 50% 35%;
+    --border: 35 20% 75%; /* Sepia Border */
+    --input: 35 20% 75%;
+    --ring: 0 60% 30%;
     --radius: 0.5rem;
   }
  
@@ -54,6 +54,9 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: hsl(var(--background));
+    background-image: radial-gradient(circle at top left, hsl(35 25% 85%), transparent),
+                      radial-gradient(circle at bottom right, hsl(35 25% 80%), transparent);
   }
 }
