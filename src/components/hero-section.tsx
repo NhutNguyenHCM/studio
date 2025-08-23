@@ -9,29 +9,12 @@ import { cn } from '@/lib/utils';
 
 
 export function HeroSection() {
-  const [offsetY, setOffsetY] = useState(0);
-  const handleScroll = () => {
-    // Check if window is defined (runs only on client)
-    if (typeof window !== "undefined") {
-      setOffsetY(window.pageYOffset);
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const isH1Visible = useOnScreen(h1Ref, '-50px');
 
   return (
-    <section className="relative flex h-[100svh] w-full flex-col items-center justify-center text-center">
-      <div 
-        className="absolute inset-0 z-0 bg-transparent"
-      >
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
-      </div>
+    <section className="scroll-section w-full flex-col items-center justify-center text-center">
+      <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/50 to-transparent"></div>
       <div className="relative z-10 flex flex-col items-center p-4">
         <div className="mb-4 flex items-center gap-2">
             <StarIcon className="h-8 w-8 text-accent" />

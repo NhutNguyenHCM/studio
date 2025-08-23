@@ -10,7 +10,7 @@ export function Footer() {
     }, []);
 
     return (
-        <footer className="w-full bg-primary/5 py-8 mt-16">
+        <footer className="scroll-section w-full">
             <div className="container mx-auto flex flex-col items-center justify-center text-center text-foreground/80">
                 <div className="flex items-center gap-2 mb-2">
                     <StarIcon className="h-6 w-6 text-accent" />

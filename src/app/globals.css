@@ -77,3 +77,19 @@
     background-attachment: scroll;
   }
 }
+
+.scroll-container {
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+    height: 100svh;
+}
+
+.scroll-section {
+    scroll-snap-align: start;
+    height: 100svh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
