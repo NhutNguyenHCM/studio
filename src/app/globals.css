@@ -54,17 +54,26 @@
     @apply border-border;
   }
   body {
-    @apply text-foreground;
+    @apply bg-background text-foreground;
+  }
+}
+
+.background-image-container {
     background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('/Background.jpg');
     background-size: cover;
     background-position: center top;
-    background-attachment: fixed;
     background-repeat: no-repeat;
-  }
+    background-attachment: fixed;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+}
 
-  @media (max-width: 768px) {
-    body {
-      background-attachment: scroll;
-    }
+@media (max-width: 768px) {
+  .background-image-container {
+    background-attachment: scroll;
   }
 }
