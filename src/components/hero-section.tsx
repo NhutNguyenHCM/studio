@@ -1,10 +1,9 @@
 
 "use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { StarIcon } from '@/components/icons/star';
 import { useOnScreen } from '@/hooks/use-on-screen';
-import { useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 
@@ -34,9 +33,17 @@ export function HeroSection() {
 function DynamicQuote() {
     const quote = "Đò lên Thạch Hãn ơi... chèo nhẹ. Đáy sông còn đó bạn tôi nằm. Có tuổi hai mươi thành sóng nước. Vỗ yên bờ, bãi mãi ngàn năm.";
     const [displayedQuote, setDisplayedQuote] = useState('');
-    const [isAnimating, setIsAnimating] = useState(true);
+    const [isAnimating, setIsAnimating] = useState(false);
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
+        setIsMounted(true);
+        setIsAnimating(true);
+    }, []);
+
+    useEffect(() => {
+        if (!isAnimating || !isMounted) return;
+
         let index = 0;
         let animationFrameId: number;
         let startTime: number;
@@ -54,18 +61,28 @@ function DynamicQuote() {
                     index++;
                 } else {
                     setIsAnimating(false);
+                    cancelAnimationFrame(animationFrameId);
                     return;
                 }
             }
             animationFrameId = requestAnimationFrame(animate);
         };
         
-        if (isAnimating) {
-            animationFrameId = requestAnimationFrame(animate);
-        }
+        animationFrameId = requestAnimationFrame(animate);
 
         return () => cancelAnimationFrame(animationFrameId);
-    }, [isAnimating, quote]);
+    }, [isAnimating, isMounted, quote]);
+
+    if (!isMounted) {
+        return (
+             <blockquote className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center">
+                <p className="font-headline text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
+                    &ldquo;&rdquo;
+                </p>
+                <footer className="mt-2 text-sm text-foreground/70">- Lê Bá Dương -</footer>
+            </blockquote>
+        );
+    }
 
     return (
         <blockquote 
