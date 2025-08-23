@@ -7,16 +7,14 @@ import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
 import type { TimelineEvent } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { getSuggestedImage } from '@/app/actions';
-import { Loader2, Wand2, Landmark, Swords, ScrollText, Flag, Sailboat, Mountain, Shield, Users } from 'lucide-react';
-import type { SuggestTimelineImageOutput } from '@/ai/flows/suggest-timeline-image';
+import { Landmark, Swords, ScrollText, Flag, Mountain, Shield, Users, Volume2, Info } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import React from 'react';
+import { Button } from './ui/button';
 
 const icons: { [key: string]: React.FC<LucideProps> } = {
-  Sailboat,
+  Sailboat: Mountain, // Placeholder
   Landmark,
   Swords,
   ScrollText,
@@ -34,26 +32,17 @@ interface TimelineItemProps {
 
 export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
   const isLeft = index % 2 !== 0;
 
-  const [aiResult, setAiResult] = useState<SuggestTimelineImageOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleAiSuggest = async () => {
-    setIsLoading(true);
-    setError(null);
-    setAiResult(null);
-    const result = await getSuggestedImage({ eventDescription: event.longDescription });
-    if ('error' in result && result.error) {
-        setError(result.error);
-    } else if('suggestedImage' in result) {
-        setAiResult(result);
+  const playSound = () => {
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0;
+      audioRef.current.play().catch(error => console.error("Audio play failed", error));
     }
-    setIsLoading(false);
   };
-  
+
   const IconComponent = icons[event.icon];
 
   return (
@@ -67,49 +56,40 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
           )}
         >
           <div className="w-full pl-12 md:pl-0">
-             <Dialog onOpenChange={(open) => !open && setAiResult(null)}>
-              <DialogTrigger asChild>
-                <Card className="cursor-pointer transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl">
-                  <CardHeader>
-                    <div className="flex items-center justify-between gap-4">
-                        <p className="font-headline text-2xl font-bold text-primary">{event.year}</p>
-                        {IconComponent && <IconComponent className="h-8 w-8 text-accent flex-shrink-0" />}
-                    </div>
-                    <CardTitle className="font-headline pt-2 text-2xl">{event.title}</CardTitle>
-                    <CardDescription className="text-base">{event.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md">
-                        <Image src={event.image} alt={event.title} data-ai-hint={event.aiHint} fill className="object-cover" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </DialogTrigger>
-              <DialogContent className="max-w-2xl bg-background">
-                <DialogHeader>
-                  <DialogTitle className="font-headline text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
-                  <DialogDescription className="pt-2 text-base text-foreground/80">{event.longDescription}</DialogDescription>
-                </DialogHeader>
-                <div className="mt-4">
-                  <h3 className="font-headline text-xl text-foreground">Gợi ý hình ảnh từ AI</h3>
-                  <p className="text-sm text-muted-foreground mb-4">Nhấn nút để AI gợi ý một hình ảnh minh họa dựa trên mô tả sự kiện.</p>
-                  <Button onClick={handleAiSuggest} disabled={isLoading}>
-                    {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-                    {isLoading ? 'Đang xử lý...' : 'Gợi ý hình ảnh'}
-                  </Button>
-                  {error && <p className="mt-2 text-sm text-destructive">{error}</p>}
-                  {aiResult && (
-                    <div className="mt-4 rounded-lg border bg-card p-4 animate-in fade-in-50">
-                        <p className="mb-2 text-sm italic text-muted-foreground">{aiResult.reason}</p>
-                        <div className="relative aspect-video w-full overflow-hidden rounded">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={aiResult.suggestedImage} alt="AI suggested image" className="object-cover w-full h-full" />
-                        </div>
-                    </div>
-                  )}
+            <Card className="transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl overflow-hidden">
+              <CardHeader>
+                <div className="flex items-center justify-between gap-4">
+                  <p className="font-headline text-2xl font-bold text-primary">{event.year}</p>
+                  {IconComponent && <IconComponent className="h-8 w-8 text-accent flex-shrink-0" />}
                 </div>
-              </DialogContent>
-            </Dialog>
+                <CardTitle className="font-headline pt-2 text-2xl">{event.title}</CardTitle>
+                <CardDescription className="text-base">{event.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md">
+                  <Image src={event.image} alt={event.title} data-ai-hint={event.aiHint} fill className="object-cover" />
+                </div>
+                <div className="mt-4 flex gap-2">
+                    <Dialog>
+                       <DialogTrigger asChild>
+                         <Button variant="outline" className="w-full">
+                           <Info className="mr-2" /> Chi tiết
+                         </Button>
+                       </DialogTrigger>
+                       <DialogContent className="max-w-2xl bg-background">
+                         <DialogHeader>
+                           <DialogTitle className="font-headline text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
+                           <DialogDescription className="pt-2 text-base text-foreground/80">{event.longDescription}</DialogDescription>
+                         </DialogHeader>
+                       </DialogContent>
+                     </Dialog>
+                    <Button onClick={playSound} className="w-full">
+                        <Volume2 className="mr-2" /> Nghe
+                    </Button>
+                </div>
+                <audio ref={audioRef} src={event.sound} preload="auto"></audio>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>
