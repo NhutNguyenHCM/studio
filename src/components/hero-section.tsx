@@ -35,7 +35,7 @@ export function HeroSection() {
         }}
       >
         <Image
-          src="https://storage.googleapis.com/project-os-prod/images/456951a1-f33a-4422-b5b6-735999815b94"
+          src="/background.jpg"
           alt="Bối cảnh Thành cổ Quảng Trị"
           data-ai-hint="Quang Tri citadel ruins"
           fill
