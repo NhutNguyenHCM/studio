@@ -8,6 +8,7 @@ export type TimelineEvent = {
   image: string;
   aiHint: string;
   sound: string;
+  videoUrl?: string;
 };
 
 export const timelineData: TimelineEvent[] = [
@@ -19,7 +20,8 @@ export const timelineData: TimelineEvent[] = [
     icon: 'Swords',
     image: 'https://placehold.co/600x400.png',
     aiHint: 'soldiers crossing river',
-    sound: 'https://storage.googleapis.com/project-os-prod/sounds/battle-sound.mp3'
+    sound: 'https://storage.googleapis.com/project-os-prod/sounds/battle-sound.mp3',
+    videoUrl: 'https://storage.googleapis.com/project-os-prod/videos/sample-video.mp4'
   },
   {
     year: 'Tháng 7/1972',
@@ -29,7 +31,8 @@ export const timelineData: TimelineEvent[] = [
     icon: 'Shield',
     image: 'https://placehold.co/600x400.png',
     aiHint: 'citadel ruins fire',
-    sound: 'https://storage.googleapis.com/project-os-prod/sounds/intense-battle-sound.mp3'
+    sound: 'https://storage.googleapis.com/project-os-prod/sounds/intense-battle-sound.mp3',
+    videoUrl: 'https://storage.googleapis.com/project-os-prod/videos/sample-video.mp4'
   },
   {
     year: 'Tháng 8/1972',
@@ -39,7 +42,8 @@ export const timelineData: TimelineEvent[] = [
     icon: 'Mountain',
     image: 'https://placehold.co/600x400.png',
     aiHint: 'river night battle',
-    sound: 'https://storage.googleapis.com/project-os-prod/sounds/river-ambience.mp3'
+    sound: 'https://storage.googleapis.com/project-os-prod/sounds/river-ambience.mp3',
+    videoUrl: 'https://storage.googleapis.com/project-os-prod/videos/sample-video.mp4'
   },
   {
     year: '16/09/1972',
@@ -49,6 +53,7 @@ export const timelineData: TimelineEvent[] = [
     icon: 'Flag',
     image: 'https://placehold.co/600x400.png',
     aiHint: 'vietnam flag ruins',
-    sound: 'https://storage.googleapis.com/project-os-prod/sounds/solemn-music.mp3'
+    sound: 'https://storage.googleapis.com/project-os-prod/sounds/solemn-music.mp3',
+    videoUrl: 'https://storage.googleapis.com/project-os-prod/videos/sample-video.mp4'
   }
 ];

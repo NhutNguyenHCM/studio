@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import type { TimelineEvent } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Landmark, Swords, ScrollText, Flag, Mountain, Shield, Users, Volume2, Info } from 'lucide-react';
+import { Landmark, Swords, ScrollText, Flag, Mountain, Shield, Users, Info, Video } from 'lucide-react';
 import type { LucideProps } from 'lucide-react';
 import React from 'react';
 import { Button } from './ui/button';
@@ -33,13 +33,6 @@ export function TimelineItem({ event }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
-  
-  const playSound = () => {
-    if (audioRef.current) {
-      audioRef.current.currentTime = 0;
-      audioRef.current.play().catch(error => console.error("Audio play failed", error));
-    }
-  };
 
   const IconComponent = icons[event.icon];
 
@@ -78,9 +71,18 @@ export function TimelineItem({ event }: TimelineItemProps) {
                    </DialogHeader>
                  </DialogContent>
                </Dialog>
-              <Button onClick={playSound} className="w-full">
-                  <Volume2 className="mr-2" /> Nghe
-              </Button>
+              {event.videoUrl && (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button className="w-full">
+                      <Video className="mr-2" /> Xem Video
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-3xl bg-background/90 backdrop-blur-sm p-4">
+                      <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
+                  </DialogContent>
+                </Dialog>
+              )}
           </div>
           <audio ref={audioRef} src={event.sound} preload="auto"></audio>
         </CardContent>
