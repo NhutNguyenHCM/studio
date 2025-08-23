@@ -3,7 +3,6 @@
 
 import { useEffect, useState } from 'react';
 import { StarIcon } from '@/components/icons/star';
-import Image from 'next/image';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { useRef } from 'react';
 import { cn } from '@/lib/utils';
@@ -29,29 +28,21 @@ export function HeroSection() {
   return (
     <section className="relative flex h-[100svh] w-full flex-col items-center justify-center text-center">
       <div 
-        className="absolute inset-0 z-0 bg-background"
+        className="absolute inset-0 z-0"
         style={{ 
           transform: `translateY(${offsetY * 0.5}px)` 
         }}
       >
-        <Image
-          src="/background.jpg"
-          alt="Bối cảnh Thành cổ Quảng Trị"
-          data-ai-hint="Quang Tri citadel ruins"
-          fill
-          priority
-          className="object-cover opacity-15"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
       </div>
       <div className="relative z-10 flex flex-col items-center p-4">
         <div className="mb-4 flex items-center gap-2">
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
-        <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
+        <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary drop-shadow-md md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
           Thành Cổ Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
         </h1>
-        <p className="mt-4 max-w-2xl font-body text-lg text-foreground/80 md:text-xl">
+        <p className="mt-4 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl">
           Bản anh hùng ca về 81 ngày đêm máu và hoa, nơi ý chí và lòng quả cảm đã hóa thành bất tử.
         </p>
       </div>
@@ -106,7 +97,7 @@ function DynamicQuote() {
                 }
             }}
         >
-            <p className="font-headline text-xl italic text-foreground/90 md:text-2xl min-h-[90px]">
+            <p className="font-headline text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
                 &ldquo;{displayedQuote}
                 {isAnimating && <span className="animate-pulse ml-1">|</span>}
                 &rdquo;
