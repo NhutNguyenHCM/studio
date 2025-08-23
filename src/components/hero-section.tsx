@@ -28,10 +28,7 @@ export function HeroSection() {
   return (
     <section className="relative flex h-[100svh] w-full flex-col items-center justify-center text-center">
       <div 
-        className="absolute inset-0 z-0"
-        style={{ 
-          transform: `translateY(${offsetY * 0.5}px)` 
-        }}
+        className="absolute inset-0 z-0 bg-transparent"
       >
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
       </div>
@@ -43,7 +40,7 @@ export function HeroSection() {
           Thành Cổ Quảng Trị <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
         </h1>
         <p className="mt-4 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl">
-          Bản anh hùng ca về 81 ngày đêm máu và hoa, nơi ý chí và lòng quả cảm đã hóa thành bất tử.
+          Nơi đây, mùa hè không có hoa phượng, chỉ có lửa và máu. 81 ngày đêm, Thành cổ trở thành một lò thiêu khổng lồ, hứng chịu hàng vạn tấn bom đạn. Các chiến sĩ đã chiến đấu với một lời thề "Còn người, còn trận địa", lấy thân mình làm lá chắn thép. Máu của các anh đã hòa vào lòng đất mẹ, để dòng Thạch Hãn mãi xanh và đất nước được vẹn toàn.
         </p>
       </div>
       <DynamicQuote />
