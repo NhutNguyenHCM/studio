@@ -12,16 +12,20 @@ export function Footer() {
 
     return (
         <footer className="scroll-section w-full">
-            <div className="container mx-auto flex flex-col items-center justify-center text-center text-foreground/80">
-                <div className="flex items-center gap-2 mb-2">
-                    <StarIcon className="h-6 w-6 text-accent" />
+            <div className="container mx-auto flex flex-col items-center justify-center text-center text-foreground/80 p-4">
+                <div className="flex items-center gap-2 mb-4">
+                    <StarIcon className="h-8 w-8 text-accent" />
                 </div>
-                <p className="text-lg font-semibold">Thành Cổ Quảng Trị</p>
-                <p className="text-base font-body">
-                    Xin một nén nhang cho những linh hồn đã hóa thành sóng nước Thạch Hãn, cho những người con đã ngã xuống vì màu cờ đỏ thắm.
-                </p>
-                <p className="mt-4 text-xs text-muted-foreground">
-                    &copy; {year || ''} - Việt Sử Hùng Ca.
+                <h2 className="font-headline text-5xl md:text-6xl font-bold text-primary drop-shadow-md">
+                    Thành Cổ Quảng Trị
+                </h2>
+                <blockquote className="mt-6 max-w-2xl">
+                    <p className="text-xl font-body italic">
+                        "Xin một nén nhang cho những linh hồn đã hóa thành sóng nước Thạch Hãn, cho những người con đã ngã xuống vì màu cờ đỏ thắm."
+                    </p>
+                </blockquote>
+                <p className="mt-8 text-sm text-muted-foreground">
+                    &copy; {year || ''} Nhựt Nguyễn. All rights reserved.
                 </p>
             </div>
         </footer>
