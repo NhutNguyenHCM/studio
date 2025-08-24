@@ -37,7 +37,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
         <div className={cn("md:grid md:grid-cols-2")}>
             <div className={cn(
                 "relative aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
-                isReversed && "md:order-last",
+                isReversed ? "md:order-last" : "",
                 isVisible ? "scale-100" : "scale-110"
                 )}>
               <Image 
