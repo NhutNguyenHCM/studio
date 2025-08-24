@@ -126,10 +126,12 @@
 }
 
 .bg-old-paper {
-  background-image: url('/oldpaper.jpg');
+  background-image:
+    linear-gradient(to top, hsl(var(--card) / 0.5), hsl(var(--card))),
+    url('/oldpaper.jpg');
   background-color: hsl(var(--card));
-  background-blend-mode: multiply;
-  background-size: cover;
+  background-blend-mode: multiply, multiply;
+  background-size: cover, cover;
 }
 
 
@@ -161,4 +163,3 @@
     right: 1rem;
     z-index: 50;
 }
-

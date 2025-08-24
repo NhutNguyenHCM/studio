@@ -54,7 +54,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
                 "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-700 ease-out",
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8"
+                isVisible ? "opacity-100 -translate-y-0" : "opacity-0 -translate-y-8"
                 )}>
               <Image 
                 src={event.image} 
@@ -81,7 +81,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                            <Info className="mr-2" /> Chi tiết
                          </Button>
                        </DialogTrigger>
-                       <DialogContent className="max-w-6xl h-[90svh] flex flex-col bg-background/90 backdrop-blur-sm p-0">
+                       <DialogContent className="max-w-6xl h-[90svh] flex flex-col bg-old-paper p-0">
                           <DialogHeader className="p-6 pb-0 shrink-0">
                              <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
                           </DialogHeader>
