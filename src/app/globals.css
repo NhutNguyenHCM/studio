@@ -86,23 +86,20 @@
 @layer utilities {
     @keyframes zoom-and-move {
         from {
-            transform: scale(1.5) translateY(-50%) translateX(-50%);
+            transform: scale(0.5) translateY(-50%) translateX(-50%);
             top: 50%;
             left: 50%;
             opacity: 0;
         }
-        50% {
-            opacity: 1;
-        }
         to {
-            transform: scale(1) translateY(0) translateX(0);
-            top: 0;
-            left: 0;
+            transform: scale(1) translateY(-50%) translateX(-50%);
+            top: 50%;
+            left: 50%;
             opacity: 1;
         }
     }
     .animate-zoom-and-move {
-        animation: zoom-and-move 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        animation: zoom-and-move 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
     @keyframes pulse-star {
       0%, 100% {
