@@ -22,7 +22,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
-
+  
   const isReversed = index % 2 !== 0;
 
   return (
