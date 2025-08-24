@@ -51,10 +51,10 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
       )}
     >
       <Card className="bg-old-paper shadow-lg border overflow-hidden">
-        <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
+        <div className={cn("md:flex md:min-h-[500px]", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
                 "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-1000 ease-in-out",
-                isVisible ? "opacity-100 translate-x-0" : (isReversed ? "opacity-0 md:translate-x-4" : "opacity-0 md:-translate-x-4"), "h-auto"
+                isVisible ? "opacity-100 translate-x-0" : (isReversed ? "opacity-0 md:translate-x-4" : "opacity-0 md:-translate-x-4"), "md:h-auto"
                 )}>
               <Image 
                 src={event.image} 
