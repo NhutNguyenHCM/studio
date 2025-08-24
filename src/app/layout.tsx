@@ -19,12 +19,31 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <div className="background-image-container" />
-        <audio autoPlay loop>
+        <audio id="background-audio" loop>
           <source src="/congidephon.mp3" type="audio/mpeg" />
           Trình duyệt của bạn không hỗ trợ phát âm thanh.
         </audio>
         {children}
         <Toaster />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              document.addEventListener('DOMContentLoaded', function() {
+                var audio = document.getElementById('background-audio');
+                var playPromise = audio.play();
+                if (playPromise !== undefined) {
+                  playPromise.then(_ => {
+                    // Autoplay started!
+                  }).catch(error => {
+                    // Autoplay was prevented.
+                    // We can add a play button here if needed.
+                    console.log('Autoplay prevented: ', error);
+                  });
+                }
+              });
+            `,
+          }}
+        />
       </body>
     </html>
   );
