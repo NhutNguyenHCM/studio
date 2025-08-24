@@ -1,3 +1,4 @@
+
 "use client"
 import { StarIcon } from '@/components/icons/star';
 import { useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ export function Footer() {
                 <div className="flex items-center gap-2 mb-2">
                     <StarIcon className="h-6 w-6 text-accent" />
                 </div>
-                <p className="font-headline text-lg font-semibold">Thành Cổ Quảng Trị</p>
+                <p className="text-lg font-semibold">Thành Cổ Quảng Trị</p>
                 <p className="text-sm">
                     Xin một nén nhang cho những linh hồn đã hóa thành sóng nước Thạch Hãn, cho những người con đã ngã xuống vì màu cờ đỏ thắm.
                 </p>

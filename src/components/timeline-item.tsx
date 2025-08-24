@@ -47,10 +47,10 @@ export function TimelineItem({ event }: TimelineItemProps) {
       <Card className="bg-card/80 backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between gap-4">
-            <p className="font-headline text-2xl font-bold text-primary">{event.year}</p>
+            <p className="text-2xl font-bold text-primary">{event.year}</p>
             {IconComponent && <IconComponent className="h-8 w-8 text-accent flex-shrink-0" />}
           </div>
-          <CardTitle className="font-headline pt-2 text-3xl md:text-4xl">{event.title}</CardTitle>
+          <CardTitle className="pt-2 text-3xl md:text-4xl">{event.title}</CardTitle>
           <CardDescription className="text-base md:text-lg">{event.description}</CardDescription>
         </CardHeader>
         <CardContent>
