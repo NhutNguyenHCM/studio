@@ -22,12 +22,7 @@ export function HeroSection() {
           <span className={cn("transition-all duration-1000", isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4")}>
             Thành Cổ
           </span>
-          <span className={cn(
-            "absolute -bottom-8 right-[-2.5rem] block text-4xl md:-bottom-12 md:right-[-4rem] md:text-6xl lg:-bottom-16 lg:right-[-5rem] lg:text-7xl transition-all duration-1000 delay-500",
-             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-          )}>
-            Bất Tử
-          </span>
+          <AnimatedText isVisible={isVisible} />
         </h1>
         <p className="mt-24 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl lg:mt-32">
           Mùa hè đỏ lửa 1972, Thành cổ Quảng Trị trở thành tâm điểm của cuộc chiến, nơi mỗi mét đất là một sinh mạng, mỗi viên gạch thấm đẫm máu đào. Suốt 81 ngày đêm, các chiến sĩ đã giữ vững lời thề "Còn người, còn trận địa", viết nên bản tráng ca về lòng quả cảm và sự hy sinh tột cùng cho non sông thống nhất.
@@ -38,6 +33,47 @@ export function HeroSection() {
   );
 }
 
+function AnimatedText({ isVisible }: { isVisible: boolean }) {
+    const text = "Bất Tử";
+    const [displayedText, setDisplayedText] = useState('');
+    const [isAnimating, setIsAnimating] = useState(false);
+
+    useEffect(() => {
+        if (isVisible && !isAnimating) {
+            setIsAnimating(true);
+            setDisplayedText('');
+        }
+    }, [isVisible, isAnimating]);
+
+    useEffect(() => {
+        if (!isAnimating) return;
+
+        const intervalId = setInterval(() => {
+            setDisplayedText((prev) => {
+                if (prev.length < text.length) {
+                    return text.substring(0, prev.length + 1);
+                } else {
+                    clearInterval(intervalId);
+                    setIsAnimating(false);
+                    return prev;
+                }
+            });
+        }, 250); // Tốc độ viết chữ
+
+        return () => clearInterval(intervalId);
+    }, [isAnimating, text]);
+
+    return (
+        <span className={cn(
+            "absolute -bottom-8 right-[-2.5rem] block text-4xl md:-bottom-12 md:right-[-4rem] md:text-6xl lg:-bottom-16 lg:right-[-5rem] lg:text-7xl transition-all duration-1000 delay-500",
+            isVisible ? "opacity-100" : "opacity-0"
+        )}>
+            {displayedText}
+            {isAnimating && <span className="animate-pulse ml-1">|</span>}
+        </span>
+    );
+}
+
 function DynamicQuote() {
     const quote = "Đò lên Thạch Hãn ơi... chèo nhẹ. Đáy sông còn đó bạn tôi nằm. Có tuổi hai mươi thành sóng nước. Vỗ yên bờ, bãi mãi ngàn năm.";
     const [displayedQuote, setDisplayedQuote] = useState('');
@@ -46,8 +82,13 @@ function DynamicQuote() {
 
     useEffect(() => {
         setIsMounted(true);
-        setIsAnimating(true);
     }, []);
+    
+    useEffect(() => {
+        if (isMounted) {
+            setIsAnimating(true);
+        }
+    }, [isMounted])
 
     useEffect(() => {
         if (!isAnimating || !isMounted) return;
