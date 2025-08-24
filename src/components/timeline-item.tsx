@@ -99,7 +99,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                                     <div 
                                         key={`pair-${pairIndex}`} 
                                         className={cn(
-                                            "grid grid-cols-1 md:grid-cols-2 gap-8 items-center transition-all duration-700",
+                                            "grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-700",
                                             isDialogOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                                         )}
                                         style={{ transitionDelay: `${pairIndex * 200}ms`}}
