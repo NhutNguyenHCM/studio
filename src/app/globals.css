@@ -125,6 +125,14 @@
     z-index: -1;
 }
 
+.bg-old-paper {
+  background-image: url('/oldpaper.jpg');
+  background-color: hsl(var(--card));
+  background-blend-mode: multiply;
+  background-size: cover;
+}
+
+
 @media (max-width: 768px) {
   .background-image-container {
     background-attachment: scroll;
@@ -153,3 +161,4 @@
     right: 1rem;
     z-index: 50;
 }
+

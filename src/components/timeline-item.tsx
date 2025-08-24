@@ -50,7 +50,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
         'w-full max-w-5xl'
       )}
     >
-      <Card className="overflow-hidden border-none bg-transparent shadow-none">
+      <Card className="overflow-hidden bg-old-paper shadow-lg border">
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
                 "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-700 ease-out",
