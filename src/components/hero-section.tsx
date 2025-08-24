@@ -35,41 +35,15 @@ export function HeroSection() {
 
 function AnimatedText({ isVisible }: { isVisible: boolean }) {
     const text = "Bất Tử";
-    const [displayedText, setDisplayedText] = useState('');
-    const [isAnimating, setIsAnimating] = useState(false);
-
-    useEffect(() => {
-        if (isVisible && !isAnimating) {
-            setIsAnimating(true);
-            setDisplayedText('');
-        }
-    }, [isVisible, isAnimating]);
-
-    useEffect(() => {
-        if (!isAnimating) return;
-
-        const intervalId = setInterval(() => {
-            setDisplayedText((prev) => {
-                if (prev.length < text.length) {
-                    return text.substring(0, prev.length + 1);
-                } else {
-                    clearInterval(intervalId);
-                    setIsAnimating(false);
-                    return prev;
-                }
-            });
-        }, 250); // Tốc độ viết chữ
-
-        return () => clearInterval(intervalId);
-    }, [isAnimating, text]);
 
     return (
         <span className={cn(
             "absolute -bottom-8 right-[-2.5rem] block text-4xl md:-bottom-12 md:right-[-4rem] md:text-6xl lg:-bottom-16 lg:right-[-5rem] lg:text-7xl transition-all duration-1000 delay-500",
             isVisible ? "opacity-100" : "opacity-0"
         )}>
-            {displayedText}
-            {isAnimating && <span className="animate-pulse ml-1">|</span>}
+           <span className={cn("inline-block", isVisible && "animate-draw-text")}>
+                {text}
+            </span>
         </span>
     );
 }
@@ -86,7 +60,8 @@ function DynamicQuote() {
     
     useEffect(() => {
         if (isMounted) {
-            setIsAnimating(true);
+            // Delay starting the animation
+            setTimeout(() => setIsAnimating(true), 1000);
         }
     }, [isMounted])
 
@@ -94,32 +69,16 @@ function DynamicQuote() {
         if (!isAnimating || !isMounted) return;
 
         let index = 0;
-        let animationFrameId: number;
-        let startTime: number;
-
-        const animate = (timestamp: number) => {
-            if (startTime === undefined) {
-                startTime = timestamp;
+        const intervalId = setInterval(() => {
+            setDisplayedQuote(quote.substring(0, index + 1));
+            index++;
+            if (index > quote.length) {
+                clearInterval(intervalId);
+                setIsAnimating(false);
             }
-            const elapsed = timestamp - startTime;
+        }, 50); // Typing speed
 
-            if (elapsed > 50) {
-                startTime = timestamp;
-                if (index < quote.length) {
-                    setDisplayedQuote(quote.substring(0, index + 1));
-                    index++;
-                } else {
-                    setIsAnimating(false);
-                    cancelAnimationFrame(animationFrameId);
-                    return;
-                }
-            }
-            animationFrameId = requestAnimationFrame(animate);
-        };
-        
-        animationFrameId = requestAnimationFrame(animate);
-
-        return () => cancelAnimationFrame(animationFrameId);
+        return () => clearInterval(intervalId);
     }, [isAnimating, isMounted, quote]);
 
     if (!isMounted) {
@@ -135,7 +94,7 @@ function DynamicQuote() {
 
     return (
         <blockquote 
-            className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center"
+            className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center cursor-pointer"
             onClick={() => {
                 if (!isAnimating) {
                     setDisplayedQuote('');

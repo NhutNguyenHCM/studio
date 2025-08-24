@@ -99,6 +99,20 @@
   }
 }
 
+@layer utilities {
+    @keyframes draw-text {
+        from {
+            clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+        }
+        to {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+    }
+    .animate-draw-text {
+        animation: draw-text 2s cubic-bezier(0.75, 0, 0.25, 1) 0.5s forwards;
+    }
+}
+
 .background-image-container {
     background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('/Background.jpg');
     background-size: cover;
