@@ -61,7 +61,8 @@ function DynamicQuote() {
     useEffect(() => {
         if (isMounted) {
             // Delay starting the animation
-            setTimeout(() => setIsAnimating(true), 1000);
+            const timer = setTimeout(() => setIsAnimating(true), 1000);
+            return () => clearTimeout(timer);
         }
     }, [isMounted])
 
@@ -72,7 +73,7 @@ function DynamicQuote() {
         const intervalId = setInterval(() => {
             setDisplayedQuote(quote.substring(0, index + 1));
             index++;
-            if (index > quote.length) {
+            if (index >= quote.length) {
                 clearInterval(intervalId);
                 setIsAnimating(false);
             }
@@ -82,14 +83,7 @@ function DynamicQuote() {
     }, [isAnimating, isMounted, quote]);
 
     if (!isMounted) {
-        return (
-             <blockquote className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center">
-                <p className="font-body text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
-                    &ldquo;&rdquo;
-                </p>
-                <footer className="mt-2 text-sm text-foreground/70">- Lê Bá Dương -</footer>
-            </blockquote>
-        );
+        return null;
     }
 
     return (
