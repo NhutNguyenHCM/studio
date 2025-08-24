@@ -88,10 +88,10 @@ export const timelineData: TimelineEvent[] = [
     description: 'Thành Cổ không còn là một pháo đài quân sự, mà đã trở thành một Đài Tưởng Niệm, một ngôi mộ chung không nấm mồ, nhắc nhở về giá trị của hòa bình.',
     detailContent: [
         { type: 'paragraph', content: 'Chiến tranh đã lùi xa, nhưng dư âm của 81 ngày đêm vẫn còn vang vọng. Thành Cổ Quảng Trị giờ đây là một không gian văn hóa, một tọa độ lửa của lương tri. Người ta đến đây không phải để tham quan một di tích, mà để cúi mình trước sự hy sinh của cả một thế hệ, để lắng nghe lời thì thầm của đất, của sông.' },
-        { type: 'image', content: 'https://placehold.co/600x400.png', aiHint: 'veteran visiting memorial', caption: 'Những cựu chiến binh trở về thăm lại chiến trường xưa, lặng đi trong ký ức.' },
+        { type: 'image', content: '/images/hoadang.webp', aiHint: 'veteran visiting memorial', caption: 'Đêm hoa đăng gợi nhớ lại những ngày mùa hè đỏ lửa, các cựu chiến binh cùng nhau chiến đấu bảo vệ Thành Cổ Quảng Trị.' },
         { type: 'paragraph', content: 'Chiến thắng tại Thành Cổ đã góp một phần quyết định vào thắng lợi trên bàn đàm phán Hội nghị Paris, khẳng định ý chí sắt đá và chủ quyền thiêng liêng của dân tộc Việt Nam. Sự hy sinh của các anh chính là viên gạch nền móng vững chắc nhất cho hòa bình, thống nhất và độc lập hôm nay.' },
-        { type: 'image', content: 'https://placehold.co/600x400.png', aiHint: 'peace monument', caption: 'Đài tưởng niệm Thành Cổ - một biểu tượng bất tử của khát vọng hòa bình.' },
-        { type: 'paragraph', content: 'Xin hãy đi nhẹ, nói khẽ khi đến nơi đây. Dưới mỗi bước chân của chúng ta là xương máu của những người con đã ngã xuống. Lịch sử không phải để khép lại, mà để mở ra những bài học cho tương lai, để chúng ta biết trân quý hơn hai chữ "Hòa Bình" đã được đánh đổi bằng xương máu.'},
+        { type: 'image', content: '/images/daituongniem.jpg', aiHint: 'peace monument', caption: 'Đài tưởng niệm Thành Cổ.' },
+        { type: 'paragraph', content: 'Dưới mỗi bước chân của chúng ta là xương máu của những người con đã ngã xuống. Lịch sử không phải để khép lại, mà để mở ra những bài học cho tương lai, để chúng ta biết trân quý hơn hai chữ "Hòa Bình" đã được đánh đổi bằng xương máu.'},
     ],
     icon: 'Flag',
     image: '/images/thanhcohientai.webp',
