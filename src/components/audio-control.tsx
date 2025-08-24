@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -9,28 +10,31 @@ export function AudioControl() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // We select the audio element this way to avoid hydration errors
     const audioElement = document.getElementById('background-audio') as HTMLAudioElement;
     if (audioElement) {
         audioRef.current = audioElement;
 
+        const handleCanPlay = () => {
+            const playPromise = audioElement.play();
+            if (playPromise !== undefined) {
+                playPromise.then(_ => {
+                    setIsPlaying(true);
+                }).catch(error => {
+                    // Autoplay was prevented. User interaction will be needed.
+                    setIsPlaying(false);
+                });
+            }
+        };
+
         const handlePlay = () => setIsPlaying(true);
         const handlePause = () => setIsPlaying(false);
-        
-        // This is a common pattern to deal with browser autoplay policies.
-        // We try to play, and if it fails, we wait for user interaction.
-        const playPromise = audioElement.play();
-        if (playPromise !== undefined) {
-            playPromise.then(_ => {
-                // Autoplay started!
-                handlePlay();
-            }).catch(error => {
-                // Autoplay was prevented.
-                // We'll let the user start it manually.
-                handlePause();
-            });
+
+        // If the audio is already ready, try to play it.
+        if (audioElement.readyState >= 3) {
+            handleCanPlay();
         }
-        
+
+        audioElement.addEventListener('canplay', handleCanPlay);
         audioElement.addEventListener('play', handlePlay);
         audioElement.addEventListener('pause', handlePause);
 
@@ -38,6 +42,7 @@ export function AudioControl() {
         setIsPlaying(!audioElement.paused);
 
         return () => {
+            audioElement.removeEventListener('canplay', handleCanPlay);
             audioElement.removeEventListener('play', handlePlay);
             audioElement.removeEventListener('pause', handlePause);
         };
@@ -51,7 +56,6 @@ export function AudioControl() {
       } else {
         audioRef.current.play();
       }
-      setIsPlaying(!isPlaying);
     }
   };
 
