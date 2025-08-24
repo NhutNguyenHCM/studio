@@ -15,7 +15,10 @@ export function HeroSection() {
     <section ref={sectionRef} className="scroll-section w-full flex-col items-center justify-center text-center">
       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/50 to-transparent"></div>
       <div className="relative z-10 flex flex-col items-center p-4">
-        <div className="mb-4 flex items-center gap-2">
+        <div className={cn(
+            "mb-4 flex items-center gap-2 transition-all duration-700 delay-200",
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+            )}>
             <StarIcon className="h-8 w-8 text-accent animate-pulse-star" />
         </div>
         <h1 className={cn("font-headline text-6xl font-bold text-primary drop-shadow-md md:text-8xl lg:text-9xl transition-all duration-1000 relative", isVisible ? "opacity-100" : "opacity-0")}>
