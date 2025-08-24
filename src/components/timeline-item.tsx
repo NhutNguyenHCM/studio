@@ -17,22 +17,28 @@ interface TimelineItemProps {
   index: number;
 }
 
-export function TimelineItem({ event }: TimelineItemProps) {
+export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
+
+  const isReversed = index % 2 !== 0;
 
   return (
     <div
       ref={ref}
       className={cn(
-        'transition-all duration-1000 w-full max-w-5xl',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        'transition-all duration-1000 ease-in-out w-full max-w-5xl',
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
       )}
     >
-      <Card className="bg-card/80 backdrop-blur-sm overflow-hidden">
-        <div className="md:grid md:grid-cols-2">
-            <div className="relative aspect-[4/3] md:aspect-auto w-full h-full">
+      <Card className="bg-card/80 backdrop-blur-sm overflow-hidden shadow-xl">
+        <div className={cn("md:grid md:grid-cols-2", isReversed && "md:grid-flow-col-dense")}>
+            <div className={cn(
+                "relative aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
+                isReversed ? "md:col-start-2" : "",
+                isVisible ? "scale-100" : "scale-110"
+                )}>
               <Image 
                 src={event.image} 
                 alt={event.title} 
@@ -55,11 +61,20 @@ export function TimelineItem({ event }: TimelineItemProps) {
                            <Info className="mr-2" /> Chi tiết
                          </Button>
                        </DialogTrigger>
-                       <DialogContent className="max-w-2xl bg-background/90 backdrop-blur-sm">
-                         <DialogHeader>
-                           <DialogTitle className="font-headline text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
-                           <DialogDescription className="pt-2 text-base text-foreground/80 max-h-[60vh] overflow-y-auto">{event.longDescription}</DialogDescription>
-                         </DialogHeader>
+                       <DialogContent className="max-w-4xl bg-background/90 backdrop-blur-sm p-0">
+                         <div className={cn("md:grid md:grid-cols-2", isReversed && "md:grid-flow-col-dense")}>
+                            <div className={cn("relative aspect-video md:aspect-auto", isReversed && "md:col-start-2")}>
+                                <Image src={event.image} alt={event.title} data-ai-hint={event.aiHint} fill className="object-cover md:rounded-l-lg" />
+                            </div>
+                            <DialogHeader className="p-6">
+                               <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
+                               <DialogDescription asChild>
+                                 <div className="pt-2 text-base text-foreground/80 max-h-[60svh] overflow-y-auto pr-2">
+                                    {event.longDescription}
+                                 </div>
+                               </DialogDescription>
+                            </DialogHeader>
+                         </div>
                        </DialogContent>
                      </Dialog>
                     {event.videoUrl && (
@@ -71,7 +86,7 @@ export function TimelineItem({ event }: TimelineItemProps) {
                         </DialogTrigger>
                         <DialogContent className="max-w-3xl bg-background/90 backdrop-blur-sm p-4">
                            <DialogHeader>
-                               <DialogTitle className="font-headline text-3xl text-primary sr-only">{event.title}</DialogTitle>
+                               <DialogTitle className="sr-only">{event.title}</DialogTitle>
                            </DialogHeader>
                            <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
                         </DialogContent>

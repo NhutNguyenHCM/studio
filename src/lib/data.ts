@@ -21,7 +21,7 @@ export const timelineData: TimelineEvent[] = [
     image: '/images/hinh1.png',
     aiHint: 'soldiers crossing river',
     sound: '/sounds/battle-sound.mp3',
-    videoUrl: '/Video/NgayMoMan.mp4'
+    videoUrl: '/Video/Part1.mp4'
   },
   {
     year: 'Tháng 7/1972',
