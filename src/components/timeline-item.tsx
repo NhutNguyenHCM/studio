@@ -8,21 +8,9 @@ import { cn } from '@/lib/utils';
 import type { TimelineEvent } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Landmark, Swords, ScrollText, Flag, Mountain, Shield, Users, Info, Video } from 'lucide-react';
-import type { LucideProps } from 'lucide-react';
-import React from 'react';
+import { Info, Video } from 'lucide-react';
 import { Button } from './ui/button';
 
-const icons: { [key: string]: React.FC<LucideProps> } = {
-  Sailboat: Mountain, // Placeholder
-  Landmark,
-  Swords,
-  ScrollText,
-  Flag,
-  Mountain,
-  Shield,
-  Users
-};
 
 interface TimelineItemProps {
   event: TimelineEvent;
@@ -33,8 +21,6 @@ export function TimelineItem({ event }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
-
-  const IconComponent = icons[event.icon];
 
   return (
     <div
@@ -57,10 +43,7 @@ export function TimelineItem({ event }: TimelineItemProps) {
             </div>
             <div className="flex flex-col">
               <CardHeader>
-                <div className="flex items-center justify-between gap-4">
-                  <p className="text-xl font-bold text-primary">{event.year}</p>
-                  {IconComponent && <IconComponent className="h-8 w-8 text-accent flex-shrink-0" />}
-                </div>
+                <p className="text-xl font-bold text-primary">{event.year}</p>
                 <CardTitle className="pt-2 text-2xl md:text-3xl">{event.title}</CardTitle>
                 <CardDescription className="text-base">{event.description}</CardDescription>
               </CardHeader>
@@ -87,10 +70,10 @@ export function TimelineItem({ event }: TimelineItemProps) {
                           </Button>
                         </DialogTrigger>
                         <DialogContent className="max-w-3xl bg-background/90 backdrop-blur-sm p-4">
-                          <DialogHeader>
-                              <DialogTitle className="font-headline text-3xl text-primary sr-only">{event.title}</DialogTitle>
-                          </DialogHeader>
-                          <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
+                           <DialogHeader>
+                               <DialogTitle className="font-headline text-3xl text-primary sr-only">{event.title}</DialogTitle>
+                           </DialogHeader>
+                           <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
                         </DialogContent>
                       </Dialog>
                     )}
