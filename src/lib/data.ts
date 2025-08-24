@@ -21,7 +21,7 @@ export type TimelineEvent = {
 export const timelineData: TimelineEvent[] = [
   {
     year: 'Con số & Cảm xúc',
-    title: 'Con số và Cảm xúc',
+    title: 'Địa Ngục Trần Gian',
     description: 'Trong 81 ngày đêm, nơi đây đã phải hứng chịu 328.000 tấn bom đạn, tương đương sức công phá của 7 quả bom nguyên tử Mỹ đã ném xuống Hiroshima.',
     detailContent: [
         { type: 'paragraph', content: 'Thành Cổ Quảng Trị, mảnh đất chỉ rộng chưa đầy 3 cây số vuông, đã phải gánh chịu một khối lượng bom đạn không thể tưởng tượng: 328.000 tấn. Con số đó tương đương với sức công phá của 7 quả bom nguyên tử mà Mỹ đã ném xuống Hiroshima. Bầu trời Quảng Trị không một phút ngớt tiếng gầm rú của máy bay, mặt đất không một giây ngừng rung chuyển vì bom pháo. Đây không chỉ là một trận chiến, đây là địa ngục trần gian được tạo ra bởi sắt thép.' },
@@ -37,7 +37,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     year: 'Tuổi trẻ & Bất tử',
-    title: 'Tuổi trẻ và Bất tử',
+    title: 'Hóa Thân Bất Tử',
     description: 'Hàng ngàn chiến sĩ, phần lớn ở lứa tuổi mười tám, đôi mươi, đã vĩnh viễn nằm lại nơi dòng sông Thạch Hãn. Tuổi xuân của các anh đã hóa thành bất tử.',
     detailContent: [
       { type: 'paragraph', content: 'Độ tuổi trung bình của các chiến sĩ hy sinh tại Thành Cổ là 22, nhiều người chỉ mới 18, 19 tuổi. Họ là những chàng trai Hà Nội, những sinh viên vừa rời ghế nhà trường, mang theo cây đàn ghi-ta, những trang sách và cả những mối tình đầu còn dang dở vào nơi lửa đạn. Những lá thư viết vội gửi về hậu phương, thấm đẫm tình yêu thương và lời hứa quyết tử cho Tổ quốc, đã trở thành những kỷ vật vô giá, những lời trăn trối của cả một thế hệ.' },
@@ -53,7 +53,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     year: 'Sự sống & Cái chết',
-    title: 'Sự sống và Cái chết',
+    title: 'Tấc Đất, Tấc Vàng',
     description: 'Tại Thành Cổ, mỗi mét vuông đất đều được đổi bằng sinh mạng. Nhưng chính từ sự hy sinh ấy, hoa độc lập đã nở rộ trên mảnh đất quê hương.',
     detailContent: [
         { type: 'paragraph', content: '81 ngày đêm, cuộc chiến giành giật từng tấc đất, từng công sự, từng bức tường thành diễn ra vô cùng ác liệt. Ranh giới giữa sự sống và cái chết mỏng manh như một làn khói. Một ngày có tới hàng chục trận đánh lớn nhỏ. Giành được đất đã khó, giữ được còn khó hơn vạn lần. Có những vị trí, ngày hôm nay ta chiếm được, đêm địch phản công, sáng hôm sau ta lại giành lại. Mỗi mét vuông đất Thành Cổ là một mét vuông máu và hoa.' },
@@ -69,7 +69,7 @@ export const timelineData: TimelineEvent[] = [
   },
   {
     year: 'Hòa bình & Tưởng nhớ',
-    title: 'Hòa bình và Tưởng nhớ',
+    title: 'Lời Thề Đất Mẹ',
     description: 'Thành Cổ không còn là một pháo đài quân sự, mà đã trở thành một Đài Tưởng Niệm, một ngôi mộ chung không nấm mồ, nhắc nhở về giá trị của hòa bình.',
     detailContent: [
         { type: 'paragraph', content: 'Chiến tranh đã lùi xa, nhưng dư âm của 81 ngày đêm vẫn còn vang vọng. Thành Cổ Quảng Trị giờ đây là một không gian văn hóa, một tọa độ lửa của lương tri. Người ta đến đây không phải để tham quan một di tích, mà để cúi mình trước sự hy sinh của cả một thế hệ, để lắng nghe lời thì thầm của đất, của sông.' },
