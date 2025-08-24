@@ -130,7 +130,7 @@
     linear-gradient(to top, hsl(var(--card) / 0.5), hsl(var(--card))),
     url('/oldpaper.jpg');
   background-color: hsl(var(--card));
-  background-blend-mode: multiply, multiply;
+  background-blend-mode: multiply, soft-light;
   background-size: cover, cover;
 }
 
