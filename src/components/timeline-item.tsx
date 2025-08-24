@@ -66,7 +66,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                              <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
                           </DialogHeader>
                           <ScrollArea className="flex-1">
-                              <div className="p-6 pt-2 text-base text-foreground/80 grid md:grid-cols-2 gap-x-8 gap-y-4">
+                              <div className="p-6 pt-2 text-base text-foreground/80 flex flex-col gap-y-4">
                                 {event.detailContent.map((item, idx) => (
                                   <div key={idx} className="space-y-2">
                                     {item.type === 'paragraph' && (
@@ -107,4 +107,3 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     </div>
   );
 }
-
