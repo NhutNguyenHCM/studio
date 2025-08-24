@@ -20,7 +20,7 @@ interface TimelineItemProps {
 
 const renderDetailItem = (item: DetailContent, key: string) => {
     if (item.type === 'paragraph') {
-      return <p key={key} className="font-body text-xl text-foreground/90">{item.content}</p>;
+      return <p key={key} className="font-body text-2xl text-foreground/90">{item.content}</p>;
     }
     if (item.type === 'image') {
       return (
@@ -84,7 +84,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                        </DialogTrigger>
                        <DialogContent className="max-w-6xl h-[90svh] flex flex-col bg-old-paper p-0">
                           <DialogHeader className="p-6 pb-0 shrink-0">
-                             <DialogTitle className="text-3xl text-primary">{event.title}</DialogTitle>
+                             <DialogTitle className="text-3xl">{event.title}</DialogTitle>
                           </DialogHeader>
                           <ScrollArea className="flex-1 px-6">
                             <div className="flex flex-col gap-8 py-4">
