@@ -37,7 +37,7 @@ const renderDetailItem = (item: DetailContent, key: string) => {
 
 export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const isVisible = useOnScreen(ref, '-100px');
   
   const isReversed = index % 2 !== 0;
@@ -47,11 +47,11 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     <div
       ref={ref}
       className={cn(
-        'transition-all duration-1000 ease-in-out w-full max-w-5xl',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
+        'transition-opacity duration-1000 ease-in-out w-full max-w-5xl',
+        isVisible ? 'opacity-100' : 'opacity-0'
       )}
     >
-      <Card className="bg-card/80 backdrop-blur-sm overflow-hidden shadow-xl">
+      <Card className="bg-background/80 backdrop-blur-sm overflow-hidden shadow-xl">
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
                 "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
@@ -68,7 +68,14 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
             <div className="flex flex-col md:w-1/2">
               <CardHeader>
                 <p className="text-xl font-bold text-primary">{event.year}</p>
-                <CardTitle className="pt-2 text-2xl md:text-3xl">{event.title}</CardTitle>
+                 <div className="relative h-12 md:h-16">
+                    <div className={cn(
+                        "absolute w-full",
+                        isVisible ? 'animate-zoom-and-move' : 'opacity-0'
+                    )}>
+                        <CardTitle className="text-2xl md:text-3xl">{event.title}</CardTitle>
+                    </div>
+                 </div>
                 <CardDescription className="text-lg">{event.description}</CardDescription>
               </CardHeader>
               <CardContent className="mt-auto">
