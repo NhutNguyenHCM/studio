@@ -40,6 +40,11 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const isVisible = useOnScreen(ref, '-100px');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
   
   const isReversed = index % 2 !== 0;
 
@@ -120,7 +125,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                        </DialogContent>
                      </Dialog>
                 </div>
-                <audio ref={audioRef} src={event.sound} preload="auto"></audio>
+                {isMounted && <audio ref={audioRef} src={event.sound} preload="auto"></audio>}
               </CardContent>
             </div>
         </div>
