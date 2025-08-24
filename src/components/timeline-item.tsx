@@ -50,7 +50,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
         'w-full max-w-5xl'
       )}
     >
-      <Card className="bg-old-paper shadow-lg border">
+      <Card className="bg-old-paper shadow-lg border overflow-hidden">
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
                 "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-1000 ease-in-out",
@@ -83,7 +83,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                        </DialogTrigger>
                        <DialogContent className="max-w-6xl h-[90svh] flex flex-col bg-old-paper p-0">
                           <DialogHeader className="p-6 pb-0 shrink-0">
-                             <DialogTitle className="text-3xl text-primary font-headline">{event.title}</DialogTitle>
+                             <DialogTitle className="text-3xl text-primary">{event.title}</DialogTitle>
                           </DialogHeader>
                           <ScrollArea className="flex-1 px-6">
                             <div className="flex flex-col gap-8 py-4">
