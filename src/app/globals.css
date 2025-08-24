@@ -59,7 +59,7 @@
 }
 
 .background-image-container {
-    background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('../public/Background.jpg');
+    background-image: linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))), url('/Background.jpg');
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
