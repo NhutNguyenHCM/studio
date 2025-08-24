@@ -64,7 +64,7 @@ function AnimatedText({ isVisible }: { isVisible: boolean }) {
 }
 
 function DynamicQuote() {
-    const quote = "Đò lên Thạch Hãn ơi... chèo nhẹ. Đáy sông còn đó bạn tôi nằm. Có tuổi hai mươi thành sóng nước. Vỗ yên bờ, bãi mãi ngàn năm.";
+    const quote = "Đò lên Thạch Hãn ơi... chèo nhẹ. Đáy sông còn đó bạn tôi nằm. Có tuổi hai mươi thành sóng nước. Vỗ yên bờ, mãi mãi ngàn năm.";
     const [displayedQuote, setDisplayedQuote] = useState('');
     const [isAnimating, setIsAnimating] = useState(false);
     const [isMounted, setIsMounted] = useState(false);
