@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { AudioControl } from '@/components/audio-control';
 
 export const metadata: Metadata = {
-  title: 'Thành Cổ Quảng Trị - 81 Ngày Đêm Bất Tử',
+  title: 'Thành Cổ 81 ngày đêm',
   description: 'Một trang web tưởng niệm 81 ngày đêm chiến đấu tại Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972. Một bản hùng ca về lòng dũng cảm và sự hy sinh.',
 };
 
