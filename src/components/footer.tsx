@@ -9,10 +9,11 @@ import { cn } from '@/lib/utils';
 export function Footer() {
     const footerRef = useRef<HTMLDivElement>(null);
     const isVisible = useOnScreen(footerRef, '-50px');
-    const [year, setYear] = useState<number | null>(null);
+    const [year, setYear] = useState(new Date().getFullYear());
 
     useEffect(() => {
-        setYear(new Date().getFullYear());
+        // This effect can be removed if we only set the year once.
+        // Or kept if we want it to update for some reason (unlikely for a year).
     }, []);
 
     return (
@@ -35,7 +36,7 @@ export function Footer() {
                     </p>
                 </div>
                 <p className={cn("mt-8 text-base text-muted-foreground transition-all duration-700 delay-700", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")}>
-                    &copy; {year || ''} Nhựt Nguyễn. All rights reserved.
+                    &copy; {year} Nhựt Nguyễn. All rights reserved.
                 </p>
             </div>
         </footer>
