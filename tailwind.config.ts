@@ -17,7 +17,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['"Arcittya Begatri"', 'serif'],
+        body: ['serif'],
         headline: ['"Arcittya Begatri"', 'serif'],
         code: ['monospace'],
       },

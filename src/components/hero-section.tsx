@@ -8,20 +8,28 @@ import { cn } from '@/lib/utils';
 
 
 export function HeroSection() {
-  const h1Ref = useRef<HTMLHeadingElement>(null);
-  const isH1Visible = useOnScreen(h1Ref, '-50px');
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const isVisible = useOnScreen(sectionRef, '-50px');
 
   return (
-    <section className="scroll-section w-full flex-col items-center justify-center text-center">
+    <section ref={sectionRef} className="scroll-section w-full flex-col items-center justify-center text-center">
       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/50 to-transparent"></div>
       <div className="relative z-10 flex flex-col items-center p-4">
         <div className="mb-4 flex items-center gap-2">
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
-        <h1 ref={h1Ref} className={cn("font-headline text-5xl font-bold text-primary drop-shadow-md md:text-7xl lg:text-8xl transition-all duration-1000", isH1Visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8")}>
-          81 Ngày Đêm <span className={cn("transition-opacity duration-1000 delay-500", isH1Visible ? "opacity-100" : "opacity-0")}>Bất Tử</span>
+        <h1 className={cn("font-headline text-5xl font-bold text-primary drop-shadow-md md:text-7xl lg:text-8xl transition-all duration-1000 relative", isVisible ? "opacity-100" : "opacity-0")}>
+          <span className={cn("transition-all duration-1000", isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4")}>
+            Thành Cổ
+          </span>
+          <span className={cn(
+            "absolute -bottom-8 right-[-2.5rem] block text-4xl md:-bottom-12 md:right-[-4rem] md:text-6xl lg:-bottom-16 lg:right-[-5rem] lg:text-7xl transition-all duration-1000 delay-500",
+             isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
+          )}>
+            Bất Tử
+          </span>
         </h1>
-        <p className="mt-4 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl">
+        <p className="mt-24 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl lg:mt-32">
           Mùa hè đỏ lửa 1972, Thành cổ Quảng Trị trở thành tâm điểm của cuộc chiến, nơi mỗi mét đất là một sinh mạng, mỗi viên gạch thấm đẫm máu đào. Suốt 81 ngày đêm, các chiến sĩ đã giữ vững lời thề "Còn người, còn trận địa", viết nên bản tráng ca về lòng quả cảm và sự hy sinh tột cùng cho non sông thống nhất.
         </p>
       </div>
@@ -76,7 +84,7 @@ function DynamicQuote() {
     if (!isMounted) {
         return (
              <blockquote className="absolute bottom-10 z-10 mx-auto max-w-3xl p-4 text-center">
-                <p className="font-headline text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
+                <p className="font-body text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
                     &ldquo;&rdquo;
                 </p>
                 <footer className="mt-2 text-sm text-foreground/70">- Lê Bá Dương -</footer>
@@ -94,7 +102,7 @@ function DynamicQuote() {
                 }
             }}
         >
-            <p className="font-headline text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
+            <p className="font-body text-xl italic text-foreground/90 drop-shadow-sm md:text-2xl min-h-[90px]">
                 &ldquo;{displayedQuote}
                 {isAnimating && <span className="animate-pulse ml-1">|</span>}
                 &rdquo;
