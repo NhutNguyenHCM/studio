@@ -21,6 +21,7 @@ export function AudioControl() {
                     setIsPlaying(true);
                 }).catch(error => {
                     // Autoplay was prevented. User interaction will be needed.
+                    console.log("Autoplay prevented: ", error);
                     setIsPlaying(false);
                 });
             }
@@ -32,9 +33,10 @@ export function AudioControl() {
         // If the audio is already ready, try to play it.
         if (audioElement.readyState >= 3) {
             handleCanPlay();
+        } else {
+            audioElement.addEventListener('canplaythrough', handleCanPlay, { once: true });
         }
 
-        audioElement.addEventListener('canplay', handleCanPlay);
         audioElement.addEventListener('play', handlePlay);
         audioElement.addEventListener('pause', handlePause);
 
@@ -42,7 +44,7 @@ export function AudioControl() {
         setIsPlaying(!audioElement.paused);
 
         return () => {
-            audioElement.removeEventListener('canplay', handleCanPlay);
+            audioElement.removeEventListener('canplaythrough', handleCanPlay);
             audioElement.removeEventListener('play', handlePlay);
             audioElement.removeEventListener('pause', handlePause);
         };
