@@ -1,6 +1,7 @@
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
+import { AudioControl } from '@/components/audio-control';
 
 export const metadata: Metadata = {
   title: 'Thành Cổ Quảng Trị - 81 Ngày Đêm Bất Tử',
@@ -23,27 +24,9 @@ export default function RootLayout({
           <source src="/congidephon.mp3" type="audio/mpeg" />
           Trình duyệt của bạn không hỗ trợ phát âm thanh.
         </audio>
+        <AudioControl />
         {children}
         <Toaster />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              document.addEventListener('DOMContentLoaded', function() {
-                var audio = document.getElementById('background-audio');
-                var playPromise = audio.play();
-                if (playPromise !== undefined) {
-                  playPromise.then(_ => {
-                    // Autoplay started!
-                  }).catch(error => {
-                    // Autoplay was prevented.
-                    // We can add a play button here if needed.
-                    console.log('Autoplay prevented: ', error);
-                  });
-                }
-              });
-            `,
-          }}
-        />
       </body>
     </html>
   );

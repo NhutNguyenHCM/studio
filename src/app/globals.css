@@ -137,3 +137,10 @@
     align-items: center;
     position: relative;
 }
+
+.audio-control-button {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 50;
+}
