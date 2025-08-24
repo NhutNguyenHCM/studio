@@ -10,6 +10,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Info, Video } from 'lucide-react';
 import { Button } from './ui/button';
+import { ScrollArea } from './ui/scroll-area';
 
 
 interface TimelineItemProps {
@@ -61,20 +62,27 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                            <Info className="mr-2" /> Chi tiết
                          </Button>
                        </DialogTrigger>
-                       <DialogContent className="max-w-4xl bg-background/90 backdrop-blur-sm p-0">
-                         <div className={cn("md:grid md:grid-cols-2", isReversed && "md:grid-flow-col-dense")}>
-                            <div className={cn("relative aspect-video md:aspect-auto", isReversed && "md:col-start-2")}>
-                                <Image src={event.image} alt={event.title} data-ai-hint={event.aiHint} fill className="object-cover md:rounded-l-lg" />
-                            </div>
-                            <DialogHeader className="p-6">
-                               <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
-                               <DialogDescription asChild>
-                                 <div className="pt-2 text-base text-foreground/80 max-h-[60svh] overflow-y-auto pr-2">
-                                    {event.longDescription}
-                                 </div>
-                               </DialogDescription>
-                            </DialogHeader>
-                         </div>
+                       <DialogContent className="max-w-4xl h-[90svh] flex flex-col bg-background/90 backdrop-blur-sm p-0">
+                          <DialogHeader className="p-6 pb-0">
+                             <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
+                          </DialogHeader>
+                          <ScrollArea className="flex-1">
+                              <div className="p-6 pt-2 text-base text-foreground/80 space-y-4">
+                                {event.detailContent.map((item, idx) => {
+                                  if (item.type === 'paragraph') {
+                                    return <p key={idx}>{item.content}</p>;
+                                  }
+                                  if (item.type === 'image') {
+                                    return (
+                                      <div key={idx} className="relative aspect-video w-full rounded-md overflow-hidden my-4 shadow-lg">
+                                        <Image src={item.content} alt={event.title} data-ai-hint={item.aiHint} fill className="object-cover" />
+                                      </div>
+                                    );
+                                  }
+                                  return null;
+                                })}
+                              </div>
+                          </ScrollArea>
                        </DialogContent>
                      </Dialog>
                     {event.videoUrl && (
