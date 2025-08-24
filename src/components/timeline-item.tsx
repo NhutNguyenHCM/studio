@@ -34,10 +34,9 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
       )}
     >
       <Card className="bg-card/80 backdrop-blur-sm overflow-hidden shadow-xl">
-        <div className={cn("md:grid md:grid-cols-2")}>
+        <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
-                "relative aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
-                isReversed ? "md:order-last" : "",
+                "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
                 isVisible ? "scale-100" : "scale-110"
                 )}>
               <Image 
@@ -48,7 +47,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                 className="object-cover" 
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col md:w-1/2">
               <CardHeader>
                 <p className="text-xl font-bold text-primary">{event.year}</p>
                 <CardTitle className="pt-2 text-2xl md:text-3xl">{event.title}</CardTitle>
@@ -108,3 +107,4 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     </div>
   );
 }
+
