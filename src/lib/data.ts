@@ -35,8 +35,8 @@ export const timelineData: TimelineEvent[] = [
     sound: '/sounds/intense-battle-sound.mp3',
   },
   {
-    year: 'Tuổi trẻ & Bất tử',
-    title: 'Thế Hệ Bất Tử',
+    year: 'Tuổi Trẻ Tương Lai & Thực Tại Tàn Khốc',
+    title: 'Thế Hệ Bất Diệt',
     description: 'Hàng ngàn chiến sĩ, phần lớn ở lứa tuổi mười tám, đôi mươi, đã vĩnh viễn nằm lại nơi dòng sông Thạch Hãn. Tuổi xuân của các anh đã hóa thành bất tử.',
     detailContent: [
       { type: 'paragraph', content: 'Độ tuổi trung bình của các chiến sĩ hy sinh tại Thành Cổ là 22, nhiều người chỉ mới 18, 19 tuổi. Họ là những chàng trai Hà Nội, những sinh viên vừa rời ghế nhà trường, mang theo cây đàn ghi-ta, những trang sách và cả những mối tình đầu còn dang dở vào nơi lửa đạn. Những lá thư viết vội gửi về hậu phương, thấm đẫm tình yêu thương và lời hứa quyết tử cho Tổ quốc, đã trở thành những kỷ vật vô giá, những lời trăn trối của cả một thế hệ.' },
@@ -51,8 +51,8 @@ export const timelineData: TimelineEvent[] = [
     sound: '/sounds/river-ambience.mp3',
   },
   {
-    year: 'Sự sống & Cái chết',
-    title: 'Giành Giật Từng Tấc Đất',
+    year: 'Sống & Chết',
+    title: 'Mét Đất, Mét Đạn',
     description: 'Tại Thành Cổ, mỗi mét vuông đất đều được đổi bằng sinh mạng. Nhưng chính từ sự hy sinh ấy, hoa độc lập đã nở rộ trên mảnh đất quê hương.',
     detailContent: [
         { type: 'paragraph', content: '81 ngày đêm, cuộc chiến giành giật từng tấc đất, từng công sự, từng bức tường thành diễn ra vô cùng ác liệt. Ranh giới giữa sự sống và cái chết mỏng manh như một làn khói. Một ngày có tới hàng chục trận đánh lớn nhỏ. Giành được đất đã khó, giữ được còn khó hơn vạn lần. Có những vị trí, ngày hôm nay ta chiếm được, đêm địch phản công, sáng hôm sau ta lại giành lại. Mỗi mét vuông đất Thành Cổ là một mét vuông máu và hoa.' },
