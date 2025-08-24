@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 export function Footer() {
     const footerRef = useRef<HTMLDivElement>(null);
     const isVisible = useOnScreen(footerRef, '-50px');
-    const [year, setYear] = useState(2024);
+    const [year] = useState(2024);
 
     return (
         <footer ref={footerRef} className="scroll-section w-full">
