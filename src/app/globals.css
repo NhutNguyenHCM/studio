@@ -1,7 +1,7 @@
 /*
   Để sử dụng font bạn đã tải về, hãy làm theo các bước sau:
   1. Tạo thư mục `public/fonts`.
-  2. Đặt các tệp font của bạn (ví dụ: .otf) vào trong thư mục `public/fonts`.
+  2. Đặt các tệp font của bạn vào trong thư mục `public/fonts`.
   3. Bỏ ghi chú các khối @font-face dưới đây và đảm bảo đường dẫn `url()` trỏ đúng đến tệp font của bạn.
 */
 
@@ -13,31 +13,14 @@
   src: url('/fonts/FC-Arcittya-Begatri.otf') format('opentype');
 }
 
-/*
 @font-face {
-  font-family: 'Playfair Display';
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url('/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: 'EB Garamond';
+  font-family: 'Simplesnails';
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/EBGaramond-VariableFont_wght.ttf') format('truetype');
+  src: url('/fonts/Simplesnails.ttf') format('truetype');
 }
 
-@font-face {
-  font-family: 'EB Garamond';
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url('/fonts/EBGaramond-Italic-VariableFont_wght.ttf') format('truetype');
-}
-*/
 
 @tailwind base;
 @tailwind components;

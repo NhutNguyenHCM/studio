@@ -18,7 +18,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['serif'],
+        body: ['"Simplesnails"', 'serif'],
         headline: ['"Arcittya Begatri"', 'serif'],
         code: ['monospace'],
       },
