@@ -1,57 +1,63 @@
 
 "use client";
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function AudioControl() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasInteracted = useRef(false);
 
   useEffect(() => {
     const audioElement = document.getElementById('background-audio') as HTMLAudioElement;
     if (audioElement) {
-        audioRef.current = audioElement;
-
-        const handleCanPlay = () => {
-            const playPromise = audioElement.play();
-            if (playPromise !== undefined) {
-                playPromise.then(_ => {
-                    setIsPlaying(true);
-                }).catch(error => {
-                    // Autoplay was prevented. User interaction will be needed.
-                    console.log("Autoplay prevented: ", error);
-                    setIsPlaying(false);
-                });
-            }
-        };
-
-        const handlePlay = () => setIsPlaying(true);
-        const handlePause = () => setIsPlaying(false);
-
-        // If the audio is already ready, try to play it.
-        if (audioElement.readyState >= 3) {
-            handleCanPlay();
-        } else {
-            audioElement.addEventListener('canplaythrough', handleCanPlay, { once: true });
-        }
-
-        audioElement.addEventListener('play', handlePlay);
-        audioElement.addEventListener('pause', handlePause);
-
-        // Set initial state just in case
-        setIsPlaying(!audioElement.paused);
-
-        return () => {
-            audioElement.removeEventListener('canplaythrough', handleCanPlay);
-            audioElement.removeEventListener('play', handlePlay);
-            audioElement.removeEventListener('pause', handlePause);
-        };
+      audioRef.current = audioElement;
+      // Set initial state based on audio element's actual state
+      setIsPlaying(!audioElement.paused);
     }
   }, []);
 
+  const tryPlayAudio = useCallback(() => {
+    if (audioRef.current && !isPlaying && !hasInteracted.current) {
+      hasInteracted.current = true; // Mark that interaction has happened
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch(error => {
+        console.log("Autoplay after interaction failed:", error);
+        setIsPlaying(false);
+      });
+    }
+  }, [isPlaying]);
+
+
+  useEffect(() => {
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+    const audio = audioRef.current;
+
+    audio?.addEventListener('play', handlePlay);
+    audio?.addEventListener('pause', handlePause);
+    
+    // Add event listeners for the first user interaction
+    document.addEventListener('click', tryPlayAudio, { once: true });
+    document.addEventListener('touchstart', tryPlayAudio, { once: true });
+    document.addEventListener('scroll', tryPlayAudio, { once: true });
+
+    return () => {
+      audio?.removeEventListener('play', handlePlay);
+      audio?.removeEventListener('pause', handlePause);
+      document.removeEventListener('click', tryPlayAudio);
+      document.removeEventListener('touchstart', tryPlayAudio);
+      document.removeEventListener('scroll', tryPlayAudio);
+    };
+  }, [tryPlayAudio]);
+
+
   const toggleAudio = () => {
+    // Manually toggle and mark as interacted
+    hasInteracted.current = true;
     if (audioRef.current) {
       if (isPlaying) {
         audioRef.current.pause();
