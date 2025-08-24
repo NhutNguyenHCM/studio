@@ -47,15 +47,14 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     <div
       ref={ref}
       className={cn(
-        'transition-opacity duration-1000 ease-in-out w-full max-w-5xl',
-        isVisible ? 'opacity-100' : 'opacity-0'
+        'w-full max-w-5xl'
       )}
     >
       <Card className="bg-background/80 backdrop-blur-sm overflow-hidden shadow-xl">
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
-                "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-transform duration-1000 ease-in-out",
-                isVisible ? "scale-100" : "scale-110"
+                "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-1000 ease-in-out delay-[1000ms]",
+                isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
                 )}>
               <Image 
                 src={event.image} 
@@ -66,7 +65,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
               />
             </div>
             <div className="flex flex-col md:w-1/2">
-              <CardHeader>
+              <CardHeader className={cn("transition-opacity duration-1000 delay-[1000ms]", isVisible ? "opacity-100" : "opacity-0")}>
                 <p className="text-xl font-bold text-primary">{event.year}</p>
                  <div className="relative h-12 md:h-16">
                     <div className={cn(
@@ -78,7 +77,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                  </div>
                 <CardDescription className="text-lg">{event.description}</CardDescription>
               </CardHeader>
-              <CardContent className="mt-auto">
+              <CardContent className={cn("mt-auto transition-opacity duration-1000 delay-[1000ms]", isVisible ? "opacity-100" : "opacity-0")}>
                 <div className="mt-4 flex flex-col sm:flex-row gap-2">
                     <Dialog>
                        <DialogTrigger asChild>
