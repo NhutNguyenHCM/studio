@@ -24,8 +24,11 @@ const renderDetailItem = (item: DetailContent, key: string) => {
     }
     if (item.type === 'image') {
       return (
-        <div key={key} className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
-          <Image src={item.content} alt={`Detail image`} data-ai-hint={item.aiHint} fill className="object-cover" />
+        <div key={key} className="flex flex-col gap-2">
+            <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
+                <Image src={item.content} alt={`Detail image`} data-ai-hint={item.aiHint} fill className="object-cover" />
+            </div>
+            {item.caption && <p className="text-sm italic text-muted-foreground text-center">{item.caption}</p>}
         </div>
       );
     }
@@ -130,4 +133,3 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     </div>
   );
 }
-
