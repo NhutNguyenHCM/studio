@@ -85,7 +85,7 @@ function DynamicQuote() {
     }, [isAnimating, isMounted, quote]);
 
     if (!isMounted) {
-        return null;
+        return <div className="min-h-[118px]">&nbsp;</div>; // Placeholder to prevent layout shift
     }
 
     return (
