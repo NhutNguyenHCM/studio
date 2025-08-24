@@ -19,7 +19,7 @@ export function Footer() {
         <footer ref={footerRef} className="scroll-section w-full">
             <div className="container mx-auto flex flex-col items-center justify-center text-center text-foreground/80 p-4">
                 <div className={cn("flex items-center gap-2 mb-4 transition-all duration-700", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")}>
-                    <StarIcon className="h-8 w-8 text-accent" />
+                    <StarIcon className="h-8 w-8 text-accent animate-pulse-star" />
                 </div>
                 <h2 className={cn("font-headline text-5xl md:text-6xl font-bold text-primary drop-shadow-md transition-all duration-700 delay-200", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")}>
                     Thành Cổ Quảng Trị

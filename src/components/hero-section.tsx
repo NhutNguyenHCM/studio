@@ -16,7 +16,7 @@ export function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/50 to-transparent"></div>
       <div className="relative z-10 flex flex-col items-center p-4">
         <div className="mb-4 flex items-center gap-2">
-            <StarIcon className="h-8 w-8 text-accent" />
+            <StarIcon className="h-8 w-8 text-accent animate-pulse-star" />
         </div>
         <h1 className={cn("font-headline text-6xl font-bold text-primary drop-shadow-md md:text-8xl lg:text-9xl transition-all duration-1000 relative", isVisible ? "opacity-100" : "opacity-0")}>
           <span className={cn("transition-all duration-1000 inline-block", isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4")}>
