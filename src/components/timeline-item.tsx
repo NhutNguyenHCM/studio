@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
@@ -39,6 +39,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const isVisible = useOnScreen(ref, '-100px');
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   
   const isReversed = index % 2 !== 0;
 
@@ -75,7 +76,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
               </CardHeader>
               <CardContent className="mt-auto">
                 <div className="mt-4 flex justify-center">
-                    <Dialog>
+                    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                        <DialogTrigger asChild>
                          <Button variant="outline" className="w-full max-w-xs">
                            <Info className="mr-2" /> Chi tiết
@@ -95,7 +96,14 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                                  if (!item1) return null;
 
                                  return (
-                                    <div key={`pair-${pairIndex}`} className={cn("grid grid-cols-1 md:grid-cols-2 gap-8 items-center")}>
+                                    <div 
+                                        key={`pair-${pairIndex}`} 
+                                        className={cn(
+                                            "grid grid-cols-1 md:grid-cols-2 gap-8 items-center transition-all duration-700",
+                                            isDialogOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                                        )}
+                                        style={{ transitionDelay: `${pairIndex * 200}ms`}}
+                                    >
                                         <div className={cn("flex flex-col gap-4", isPairReversed && "md:order-last")}>
                                             {renderDetailItem(item1, `pair-${pairIndex}-item-1`)}
                                         </div>
