@@ -99,16 +99,16 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                                     <div 
                                         key={`pair-${pairIndex}`} 
                                         className={cn(
-                                            "grid grid-cols-1 md:grid-cols-2 gap-8 transition-all duration-700",
+                                            "grid grid-cols-1 md:grid-cols-2 gap-8 items-center transition-all duration-700",
                                             isDialogOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                                         )}
                                         style={{ transitionDelay: `${pairIndex * 200}ms`}}
                                     >
-                                        <div className={cn("flex flex-col gap-4", isPairReversed && "md:order-last")}>
+                                        <div className={cn("flex flex-col justify-center gap-4", isPairReversed && "md:order-last")}>
                                             {renderDetailItem(item1, `pair-${pairIndex}-item-1`)}
                                         </div>
                                         {item2 && (
-                                            <div className="flex flex-col gap-4">
+                                            <div className="flex flex-col justify-center gap-4">
                                                 {renderDetailItem(item2, `pair-${pairIndex}-item-2`)}
                                             </div>
                                         )}
