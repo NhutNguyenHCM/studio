@@ -20,7 +20,7 @@ interface TimelineItemProps {
 
 const renderDetailItem = (item: DetailContent, key: string) => {
     if (item.type === 'paragraph') {
-      return <p key={key} className="text-lg text-foreground/90 font-body">{item.content}</p>;
+      return <p key={key} className="text-lg text-foreground/90">{item.content}</p>;
     }
     if (item.type === 'image') {
       return (
@@ -28,7 +28,7 @@ const renderDetailItem = (item: DetailContent, key: string) => {
             <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
                 <Image src={item.content} alt={`Detail image`} data-ai-hint={item.aiHint} fill className="object-cover" />
             </div>
-            {item.caption && <p className="text-base italic text-muted-foreground text-center font-body">{item.caption}</p>}
+            {item.caption && <p className="text-base italic text-muted-foreground text-center">{item.caption}</p>}
         </div>
       );
     }
@@ -83,7 +83,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                        </DialogTrigger>
                        <DialogContent className="max-w-6xl h-[90svh] flex flex-col bg-background/90 backdrop-blur-sm p-0">
                           <DialogHeader className="p-6 pb-0 shrink-0">
-                             <DialogTitle className="text-3xl text-primary font-headline">{event.title} - {event.year}</DialogTitle>
+                             <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
                           </DialogHeader>
                           <ScrollArea className="flex-1 px-6">
                             <div className="flex flex-col gap-8 py-4">
