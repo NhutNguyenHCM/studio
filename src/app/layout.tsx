@@ -15,7 +15,7 @@ export default function RootLayout({
   return (
     <html lang="vi">
       <head>
-        {/* Google Fonts links are removed */}
+        {/* Google Fonts links are removed as we are using local fonts now */}
       </head>
       <body className="font-body antialiased">
         <div className="background-image-container" />

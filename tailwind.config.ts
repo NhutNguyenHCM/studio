@@ -17,8 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        body: ['"EB Garamond"', 'serif'],
-        headline: ['"Playfair Display"', 'serif'],
+        body: ['"Arcittya Begatri"', 'serif'],
+        headline: ['"Arcittya Begatri"', 'serif'],
         code: ['monospace'],
       },
       colors: {
