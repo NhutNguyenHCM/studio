@@ -24,7 +24,7 @@ export function HeroSection() {
           </span>
           <AnimatedText isVisible={isVisible} />
         </h1>
-        <p className="mt-24 max-w-2xl font-body text-lg text-foreground/90 drop-shadow-sm md:text-xl lg:mt-32">
+        <p className="mt-24 max-w-2xl font-body text-xl text-foreground/90 drop-shadow-sm md:text-2xl lg:mt-32">
           Mùa hè đỏ lửa 1972, Thành cổ Quảng Trị trở thành tâm điểm của cuộc chiến, nơi mỗi mét đất là một sinh mạng, mỗi viên gạch thấm đẫm máu đào. Suốt 81 ngày đêm, các chiến sĩ đã giữ vững lời thề "Còn người, còn trận địa", viết nên bản tráng ca về lòng quả cảm và sự hy sinh tột cùng cho non sông thống nhất.
         </p>
       </div>

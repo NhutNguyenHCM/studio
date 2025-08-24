@@ -20,7 +20,7 @@ interface TimelineItemProps {
 
 const renderDetailItem = (item: DetailContent, key: string) => {
     if (item.type === 'paragraph') {
-      return <p key={key} className="text-base text-foreground/80">{item.content}</p>;
+      return <p key={key} className="text-lg text-foreground/90">{item.content}</p>;
     }
     if (item.type === 'image') {
       return (
@@ -28,7 +28,7 @@ const renderDetailItem = (item: DetailContent, key: string) => {
             <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
                 <Image src={item.content} alt={`Detail image`} data-ai-hint={item.aiHint} fill className="object-cover" />
             </div>
-            {item.caption && <p className="text-sm italic text-muted-foreground text-center">{item.caption}</p>}
+            {item.caption && <p className="text-base italic text-muted-foreground text-center">{item.caption}</p>}
         </div>
       );
     }
@@ -69,7 +69,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
               <CardHeader>
                 <p className="text-xl font-bold text-primary">{event.year}</p>
                 <CardTitle className="pt-2 text-2xl md:text-3xl">{event.title}</CardTitle>
-                <CardDescription className="text-base">{event.description}</CardDescription>
+                <CardDescription className="text-lg">{event.description}</CardDescription>
               </CardHeader>
               <CardContent className="mt-auto">
                 <div className="mt-4 flex flex-col sm:flex-row gap-2">
