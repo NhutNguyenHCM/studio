@@ -5,7 +5,7 @@ import { useRef } from 'react';
 import Image from 'next/image';
 import { useOnScreen } from '@/hooks/use-on-screen';
 import { cn } from '@/lib/utils';
-import type { TimelineEvent } from '@/lib/data';
+import type { TimelineEvent, DetailContent } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Info, Video } from 'lucide-react';
@@ -24,6 +24,17 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
   const isVisible = useOnScreen(ref, '-100px');
   
   const isReversed = index % 2 !== 0;
+
+  const column1Items: DetailContent[] = [];
+  const column2Items: DetailContent[] = [];
+  event.detailContent.forEach((item, idx) => {
+    if (idx % 2 === 0) {
+      column1Items.push(item);
+    } else {
+      column2Items.push(item);
+    }
+  });
+
 
   return (
     <div
@@ -65,21 +76,37 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                           <DialogHeader className="p-6 pb-0 shrink-0">
                              <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
                           </DialogHeader>
-                          <ScrollArea className="flex-1">
-                              <div className="p-6 pt-2 text-base text-foreground/80 flex flex-col gap-y-4">
-                                {event.detailContent.map((item, idx) => (
-                                  <div key={idx} className="space-y-2">
-                                    {item.type === 'paragraph' && (
-                                      <p>{item.content}</p>
-                                    )}
-                                    {item.type === 'image' && (
-                                      <div className="relative aspect-video w-full rounded-md overflow-hidden my-2 shadow-lg">
-                                        <Image src={item.content} alt={`${event.title} detail ${idx}`} data-ai-hint={item.aiHint} fill className="object-cover" />
-                                      </div>
-                                    )}
-                                  </div>
-                                ))}
-                              </div>
+                          <ScrollArea className="flex-1 px-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 py-4">
+                                <div className="flex flex-col gap-y-8">
+                                  {column1Items.map((item, idx) => (
+                                    <div key={`col1-${idx}`} className="space-y-2">
+                                      {item.type === 'paragraph' && (
+                                        <p className="text-base text-foreground/80">{item.content}</p>
+                                      )}
+                                      {item.type === 'image' && (
+                                        <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
+                                          <Image src={item.content} alt={`${event.title} detail col1 ${idx}`} data-ai-hint={item.aiHint} fill className="object-cover" />
+                                        </div>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                                <div className="flex flex-col gap-y-8">
+                                   {column2Items.map((item, idx) => (
+                                    <div key={`col2-${idx}`} className="space-y-2">
+                                      {item.type === 'paragraph' && (
+                                        <p className="text-base text-foreground/80">{item.content}</p>
+                                      )}
+                                      {item.type === 'image' && (
+                                        <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
+                                          <Image src={item.content} alt={`${event.title} detail col2 ${idx}`} data-ai-hint={item.aiHint} fill className="object-cover" />
+                                        </div>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                            </div>
                           </ScrollArea>
                        </DialogContent>
                      </Dialog>
