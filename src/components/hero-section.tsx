@@ -44,9 +44,9 @@ function AnimatedText({ isVisible }: { isVisible: boolean }) {
     return (
         <span className={cn(
             "absolute -bottom-8 right-[-2.5rem] block text-5xl md:-bottom-12 md:right-[-4rem] md:text-7xl lg:-bottom-16 lg:right-[-5rem] lg:text-8xl transition-all duration-1000 delay-500",
-            isVisible ? "opacity-100" : "opacity-0"
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
         )}>
-           <span className={cn("inline-block", isVisible && "animate-draw-text")}>
+           <span className="inline-block">
                 {text}
             </span>
         </span>
