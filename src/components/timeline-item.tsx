@@ -53,8 +53,8 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
       <Card className="bg-background/80 backdrop-blur-sm overflow-hidden shadow-xl">
         <div className={cn("md:flex", isReversed ? "md:flex-row-reverse" : "md:flex-row")}>
             <div className={cn(
-                "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-1000 ease-in-out delay-[1000ms]",
-                isVisible ? "scale-100 opacity-100" : "scale-110 opacity-0"
+                "relative md:w-1/2 aspect-[4/3] md:aspect-auto w-full h-full transition-all duration-700 ease-out",
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8"
                 )}>
               <Image 
                 src={event.image} 
@@ -64,20 +64,16 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                 className="object-cover" 
               />
             </div>
-            <div className="flex flex-col md:w-1/2">
-              <CardHeader className={cn("transition-opacity duration-1000 delay-[1000ms]", isVisible ? "opacity-100" : "opacity-0")}>
+            <div className={cn(
+                "flex flex-col md:w-1/2 transition-all duration-700 ease-out delay-200",
+                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+                )}>
+              <CardHeader>
                 <p className="text-xl font-bold text-primary">{event.year}</p>
-                 <div className="relative h-12 md:h-16">
-                    <div className={cn(
-                        "absolute w-full",
-                        isVisible ? 'animate-zoom-and-move' : 'opacity-0'
-                    )}>
-                        <CardTitle className="text-2xl md:text-3xl">{event.title}</CardTitle>
-                    </div>
-                 </div>
+                <CardTitle className="text-2xl md:text-3xl">{event.title}</CardTitle>
                 <CardDescription className="text-lg">{event.description}</CardDescription>
               </CardHeader>
-              <CardContent className={cn("mt-auto transition-opacity duration-1000 delay-[1000ms]", isVisible ? "opacity-100" : "opacity-0")}>
+              <CardContent className="mt-auto">
                 <div className="mt-4 flex flex-col sm:flex-row gap-2">
                     <Dialog>
                        <DialogTrigger asChild>
