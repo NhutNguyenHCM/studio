@@ -9,26 +9,38 @@ export function AudioControl() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    // We select the audio element this way to avoid hydration errors
     const audioElement = document.getElementById('background-audio') as HTMLAudioElement;
     if (audioElement) {
-      audioRef.current = audioElement;
+        audioRef.current = audioElement;
 
-      const handlePlay = () => setIsPlaying(true);
-      const handlePause = () => setIsPlaying(false);
+        const handlePlay = () => setIsPlaying(true);
+        const handlePause = () => setIsPlaying(false);
+        
+        // This is a common pattern to deal with browser autoplay policies.
+        // We try to play, and if it fails, we wait for user interaction.
+        const playPromise = audioElement.play();
+        if (playPromise !== undefined) {
+            playPromise.then(_ => {
+                // Autoplay started!
+                handlePlay();
+            }).catch(error => {
+                // Autoplay was prevented.
+                // We'll let the user start it manually.
+                handlePause();
+            });
+        }
+        
+        audioElement.addEventListener('play', handlePlay);
+        audioElement.addEventListener('pause', handlePause);
 
-      // Attempt to play on mount, this might be blocked by browser policy
-      audioElement.play().then(handlePlay).catch(() => setIsPlaying(false));
+        // Set initial state just in case
+        setIsPlaying(!audioElement.paused);
 
-      audioElement.addEventListener('play', handlePlay);
-      audioElement.addEventListener('pause', handlePause);
-      
-      // Set initial state
-      setIsPlaying(!audioElement.paused);
-
-      return () => {
-        audioElement.removeEventListener('play', handlePlay);
-        audioElement.removeEventListener('pause', handlePause);
-      };
+        return () => {
+            audioElement.removeEventListener('play', handlePlay);
+            audioElement.removeEventListener('pause', handlePause);
+        };
     }
   }, []);
 
