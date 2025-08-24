@@ -17,7 +17,7 @@ export default function RootLayout({
       <head>
         {/* Google Fonts links are removed as we are using local fonts now */}
       </head>
-      <body className="font-body antialiased">
+      <body className="antialiased">
         <div className="background-image-container" />
         {children}
         <Toaster />

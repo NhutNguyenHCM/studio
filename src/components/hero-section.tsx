@@ -18,8 +18,8 @@ export function HeroSection() {
         <div className="mb-4 flex items-center gap-2">
             <StarIcon className="h-8 w-8 text-accent" />
         </div>
-        <h1 className={cn("font-headline text-5xl font-bold text-primary drop-shadow-md md:text-7xl lg:text-8xl transition-all duration-1000 relative", isVisible ? "opacity-100" : "opacity-0")}>
-          <span className={cn("transition-all duration-1000", isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4")}>
+        <h1 className={cn("font-headline text-6xl font-bold text-primary drop-shadow-md md:text-8xl lg:text-9xl transition-all duration-1000 relative", isVisible ? "opacity-100" : "opacity-0")}>
+          <span className={cn("transition-all duration-1000 inline-block", isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4")}>
             Thành Cổ
           </span>
           <AnimatedText isVisible={isVisible} />
@@ -38,7 +38,7 @@ function AnimatedText({ isVisible }: { isVisible: boolean }) {
 
     return (
         <span className={cn(
-            "absolute -bottom-8 right-[-2.5rem] block text-4xl md:-bottom-12 md:right-[-4rem] md:text-6xl lg:-bottom-16 lg:right-[-5rem] lg:text-7xl transition-all duration-1000 delay-500",
+            "absolute -bottom-8 right-[-2.5rem] block text-5xl md:-bottom-12 md:right-[-4rem] md:text-7xl lg:-bottom-16 lg:right-[-5rem] lg:text-8xl transition-all duration-1000 delay-500",
             isVisible ? "opacity-100" : "opacity-0"
         )}>
            <span className={cn("inline-block", isVisible && "animate-draw-text")}>
