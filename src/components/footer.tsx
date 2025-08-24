@@ -9,12 +9,7 @@ import { cn } from '@/lib/utils';
 export function Footer() {
     const footerRef = useRef<HTMLDivElement>(null);
     const isVisible = useOnScreen(footerRef, '-50px');
-    const [year, setYear] = useState(new Date().getFullYear());
-
-    useEffect(() => {
-        // This effect can be removed if we only set the year once.
-        // Or kept if we want it to update for some reason (unlikely for a year).
-    }, []);
+    const [year, setYear] = useState(2024);
 
     return (
         <footer ref={footerRef} className="scroll-section w-full">
