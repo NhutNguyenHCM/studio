@@ -100,11 +100,12 @@
 .background-image-container {
     background-image:
         linear-gradient(to bottom, hsl(var(--background) / 0), hsl(var(--background) / 0.5) 20%, hsl(var(--background))),
-        url('/oldpaper.jpg');
+        url('/oldpaper.jpg'),
+        url('/Background.jpg');
     background-color: hsl(var(--background));
-    background-blend-mode: multiply, normal;
-    background-size: cover;
-    background-position: center top;
+    background-blend-mode: normal, multiply, normal;
+    background-size: cover, cover, cover;
+    background-position: center top, center, center top;
     background-repeat: no-repeat;
     background-attachment: fixed;
     position: fixed;
