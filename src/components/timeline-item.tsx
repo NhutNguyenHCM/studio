@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import type { TimelineEvent, DetailContent } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Info, Video } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { Button } from './ui/button';
 import { ScrollArea } from './ui/scroll-area';
 
@@ -74,10 +74,10 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                 <CardDescription className="text-lg">{event.description}</CardDescription>
               </CardHeader>
               <CardContent className="mt-auto">
-                <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                <div className="mt-4 flex justify-center">
                     <Dialog>
                        <DialogTrigger asChild>
-                         <Button variant="outline" className="w-full">
+                         <Button variant="outline" className="w-full max-w-xs">
                            <Info className="mr-2" /> Chi tiết
                          </Button>
                        </DialogTrigger>
@@ -111,21 +111,6 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                           </ScrollArea>
                        </DialogContent>
                      </Dialog>
-                    {event.videoUrl && (
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button className="w-full">
-                            <Video className="mr-2" /> Xem Video
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-3xl bg-background/90 backdrop-blur-sm p-4">
-                           <DialogHeader>
-                               <DialogTitle className="sr-only">{event.title}</DialogTitle>
-                           </DialogHeader>
-                           <video src={event.videoUrl} controls className="w-full rounded-md aspect-video" />
-                        </DialogContent>
-                      </Dialog>
-                    )}
                 </div>
                 <audio ref={audioRef} src={event.sound} preload="auto"></audio>
               </CardContent>

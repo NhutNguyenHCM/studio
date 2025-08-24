@@ -16,7 +16,6 @@ export type TimelineEvent = {
   image: string;
   aiHint: string;
   sound: string;
-  videoUrl?: string;
 };
 
 export const timelineData: TimelineEvent[] = [
@@ -37,7 +36,6 @@ export const timelineData: TimelineEvent[] = [
     image: '/images/hinh1.png',
     aiHint: 'soldiers crossing river',
     sound: '/sounds/battle-sound.mp3',
-    videoUrl: '/Video/Part1.mp4'
   },
   {
     year: 'Tháng 7/1972',
@@ -56,7 +54,6 @@ export const timelineData: TimelineEvent[] = [
     image: '/images/hinh2.png',
     aiHint: 'citadel ruins fire',
     sound: '/sounds/intense-battle-sound.mp3',
-    videoUrl: '/Video/ChaoLua.mp4'
   },
   {
     year: 'Tháng 8/1972',
@@ -75,7 +72,6 @@ export const timelineData: TimelineEvent[] = [
     image: '/images/hinh3.png',
     aiHint: 'river night battle',
     sound: '/sounds/river-ambience.mp3',
-    videoUrl: '/Video/VuotSong.mp4'
   },
   {
     year: '16/09/1972',
@@ -94,6 +90,5 @@ export const timelineData: TimelineEvent[] = [
     image: '/images/hinh4.png',
     aiHint: 'vietnam flag ruins',
     sound: '/sounds/solemn-music.mp3',
-    videoUrl: '/Video/KhucViThanh.mp4'
   }
 ];
