@@ -19,6 +19,10 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <div className="background-image-container" />
+        <audio autoPlay loop>
+          <source src="/congidephon.mp3" type="audio/mpeg" />
+          Trình duyệt của bạn không hỗ trợ phát âm thanh.
+        </audio>
         {children}
         <Toaster />
       </body>
