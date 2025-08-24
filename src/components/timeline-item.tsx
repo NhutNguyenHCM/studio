@@ -18,22 +18,26 @@ interface TimelineItemProps {
   index: number;
 }
 
+const renderDetailItem = (item: DetailContent, key: string) => {
+    if (item.type === 'paragraph') {
+      return <p key={key} className="text-base text-foreground/80">{item.content}</p>;
+    }
+    if (item.type === 'image') {
+      return (
+        <div key={key} className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
+          <Image src={item.content} alt={`Detail image`} data-ai-hint={item.aiHint} fill className="object-cover" />
+        </div>
+      );
+    }
+    return null;
+  };
+
 export function TimelineItem({ event, index }: TimelineItemProps) {
   const ref = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const isVisible = useOnScreen(ref, '-100px');
   
   const isReversed = index % 2 !== 0;
-
-  const column1Items: DetailContent[] = [];
-  const column2Items: DetailContent[] = [];
-  event.detailContent.forEach((item, idx) => {
-    if (idx % 2 === 0) {
-      column1Items.push(item);
-    } else {
-      column2Items.push(item);
-    }
-  });
 
 
   return (
@@ -77,35 +81,27 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                              <DialogTitle className="text-3xl text-primary">{event.title} - {event.year}</DialogTitle>
                           </DialogHeader>
                           <ScrollArea className="flex-1 px-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 py-4">
-                                <div className="flex flex-col gap-y-8">
-                                  {column1Items.map((item, idx) => (
-                                    <div key={`col1-${idx}`} className="space-y-2">
-                                      {item.type === 'paragraph' && (
-                                        <p className="text-base text-foreground/80">{item.content}</p>
-                                      )}
-                                      {item.type === 'image' && (
-                                        <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
-                                          <Image src={item.content} alt={`${event.title} detail col1 ${idx}`} data-ai-hint={item.aiHint} fill className="object-cover" />
+                            <div className="flex flex-col gap-8 py-4">
+                               {Array.from({ length: Math.ceil(event.detailContent.length / 2) }).map((_, pairIndex) => {
+                                 const item1 = event.detailContent[pairIndex * 2];
+                                 const item2 = event.detailContent[pairIndex * 2 + 1];
+                                 const isPairReversed = pairIndex % 2 !== 0;
+
+                                 if (!item1) return null;
+
+                                 return (
+                                    <div key={`pair-${pairIndex}`} className={cn("grid grid-cols-1 md:grid-cols-2 gap-8 items-center")}>
+                                        <div className={cn("flex flex-col gap-4", isPairReversed && "md:order-last")}>
+                                            {renderDetailItem(item1, `pair-${pairIndex}-item-1`)}
                                         </div>
-                                      )}
+                                        {item2 && (
+                                            <div className="flex flex-col gap-4">
+                                                {renderDetailItem(item2, `pair-${pairIndex}-item-2`)}
+                                            </div>
+                                        )}
                                     </div>
-                                  ))}
-                                </div>
-                                <div className="flex flex-col gap-y-8">
-                                   {column2Items.map((item, idx) => (
-                                    <div key={`col2-${idx}`} className="space-y-2">
-                                      {item.type === 'paragraph' && (
-                                        <p className="text-base text-foreground/80">{item.content}</p>
-                                      )}
-                                      {item.type === 'image' && (
-                                        <div className="relative aspect-video w-full rounded-md overflow-hidden shadow-lg">
-                                          <Image src={item.content} alt={`${event.title} detail col2 ${idx}`} data-ai-hint={item.aiHint} fill className="object-cover" />
-                                        </div>
-                                      )}
-                                    </div>
-                                  ))}
-                                </div>
+                                 );
+                               })}
                             </div>
                           </ScrollArea>
                        </DialogContent>
@@ -134,3 +130,4 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
     </div>
   );
 }
+
