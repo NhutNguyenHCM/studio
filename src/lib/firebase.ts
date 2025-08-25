@@ -1,3 +1,4 @@
+
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getAnalytics, isSupported, logEvent } from "firebase/analytics";
@@ -18,24 +19,22 @@ const firebaseConfig = {
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
 const initializeAnalytics = () => {
-    if (typeof window !== 'undefined') {
-        isSupported().then(supported => {
-            if (supported) {
-                getAnalytics(app);
-            }
-        });
-    }
+    if (typeof window === 'undefined') return;
+    isSupported().then(supported => {
+        if (supported) {
+            getAnalytics(app);
+        }
+    });
 };
 
 const trackEvent = (eventName: string, params?: { [key: string]: any }) => {
-    if (typeof window !== 'undefined') {
-        isSupported().then(supported => {
-            if (supported) {
-                const analytics = getAnalytics(app);
-                logEvent(analytics, eventName, params);
-            }
-        });
-    }
+    if (typeof window === 'undefined') return;
+    isSupported().then(supported => {
+        if (supported) {
+            const analytics = getAnalytics(app);
+            logEvent(analytics, eventName, params);
+        }
+    });
 };
 
 

@@ -8,21 +8,18 @@ import { AudioControl } from '@/components/audio-control';
 import { useEffect } from 'react';
 import { initializeAnalytics } from '@/lib/firebase';
 
-// This is a client component to safely initialize analytics
-function FirebaseAnalyticsProvider({ children }: { children: React.ReactNode }) {
-  useEffect(() => {
-    initializeAnalytics();
-  }, []);
-
-  return <>{children}</>;
-}
-
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      initializeAnalytics();
+    }
+  }, []);
+
   return (
     <html lang="vi" suppressHydrationWarning>
       <head>
@@ -31,7 +28,6 @@ export default function RootLayout({
         <meta name="description" content="Một trang web tưởng niệm 81 ngày đêm chiến đấu tại Thành cổ Quảng Trị - Mùa hè đỏ lửa 1972. Một bản hùng ca về lòng dũng cảm và sự hy sinh." />
       </head>
       <body className="antialiased">
-        <FirebaseAnalyticsProvider>
           <div className="background-image-container" />
           <audio id="background-audio" loop>
             <source src="/congidephon.mp3" type="audio/mpeg" />
@@ -40,7 +36,6 @@ export default function RootLayout({
           <AudioControl />
           {children}
           <Toaster />
-        </FirebaseAnalyticsProvider>
       </body>
     </html>
   );
