@@ -42,10 +42,18 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
   const isVisible = useOnScreen(ref, '-100px');
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
+  const hasBeenTracked = useRef(false);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (isMounted && isVisible && !hasBeenTracked.current) {
+        trackEvent('scroll_to_section', { section_title: event.title });
+        hasBeenTracked.current = true;
+    }
+  }, [isVisible, event.title, isMounted]);
   
   const isReversed = index % 2 !== 0;
 
@@ -130,7 +138,7 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                        </DialogContent>
                      </Dialog>
                 </div>
-                {isMounted && <audio ref={audioRef} src={event.sound} preload="auto"></audio>}
+                {isMounted && <audio ref={audioRef} src={event.sound} preload="none"></audio>}
               </CardContent>
             </div>
         </div>
