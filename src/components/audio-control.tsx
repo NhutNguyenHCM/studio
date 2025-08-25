@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { trackEvent } from '@/lib/firebase';
 
 export function AudioControl() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -59,6 +60,8 @@ export function AudioControl() {
     // Manually toggle and mark as interacted
     hasInteracted.current = true;
     if (audioRef.current) {
+      const currentStatus = isPlaying ? 'off' : 'on';
+      trackEvent('audio_toggle', { status: currentStatus });
       if (isPlaying) {
         audioRef.current.pause();
       } else {

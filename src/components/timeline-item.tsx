@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Info } from 'lucide-react';
 import { Button } from './ui/button';
 import { ScrollArea } from './ui/scroll-area';
+import { trackEvent } from '@/lib/firebase';
 
 
 interface TimelineItemProps {
@@ -83,7 +84,11 @@ export function TimelineItem({ event, index }: TimelineItemProps) {
                 <div className="mt-4 flex justify-center">
                     <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                        <DialogTrigger asChild>
-                         <Button variant="outline" className="w-full max-w-xs">
+                         <Button 
+                            variant="outline" 
+                            className="w-full max-w-xs"
+                            onClick={() => trackEvent('view_details', { item_title: event.title })}
+                          >
                            <Info className="mr-2" /> Chi tiết
                          </Button>
                        </DialogTrigger>
